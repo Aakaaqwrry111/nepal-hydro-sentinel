@@ -1,0 +1,97 @@
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6c987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 7l4 7 3-5 5 11z"/><path d="M3 20h18"/></svg></div>
+      <span>Nepal Hydro Sentinel <small class="hide-s">early warning</small></span>
+    </div>
+    <div class="seg modeseg" role="group" aria-label="Data mode">
+      <button type="button" data-mode="replay" aria-pressed="true" title="27 Sep 2024 floods, works offline">Replay</button>
+      <button type="button" data-mode="timeline" aria-pressed="false" title="Hour-by-hour playback of the July 2025 Bhotekoshi flood">Timeline</button>
+      <button type="button" data-mode="live" aria-pressed="false" title="Live Open-Meteo + GloFAS data via the backend">Live</button>
+    </div>
+    <span class="chip gold" id="replayChip"><span class="dot"></span><span id="replayTxt">Replay</span></span>
+    <button class="btn hide-s" id="refreshBtn" type="button" hidden title="Fetch the latest live data now">Refresh</button>
+    <span class="chip hide-s" id="scnChip" hidden></span>
+    <span class="spacer"></span>
+    <span class="stat hide-s" id="mwStat" title="Installed capacity at plants rated HIGH or CRITICAL"></span>
+    <button class="btn helpb" id="helpBtn" type="button" title="Quick start guide (?)" aria-label="Quick start guide">?</button>
+    <button class="btn" id="aboutBtn" type="button">About<span class="hide-s"> the model</span></button>
+  </header>
+  <div class="main">
+    <section class="mapwrap" aria-label="Map of monitored hydropower plants">
+      <div id="map"></div>
+      <div class="ov" style="left:14px;top:14px">
+        <div class="seg" role="group" aria-label="Risk layer">
+          <button type="button" data-layer="overall" aria-pressed="true">Overall</button>
+          <button type="button" data-layer="flood_nowcast" aria-pressed="false">Flood</button>
+          <button type="button" data-layer="landslide_72h" aria-pressed="false">Landslide</button>
+        </div>
+        <div class="search"><input id="plantSearch" list="plantList" type="search" placeholder="Find a plant or river  ( / )" aria-label="Find a plant"><datalist id="plantList"></datalist></div>
+      </div>
+      <div class="ov card brief" id="brief" role="status" aria-live="polite"></div>
+      <div class="ov card legend" style="right:14px;top:14px" aria-label="Legend">
+        <div class="row"><span style="display:flex;align-items:center;gap:8px"><i class="sw" style="background:var(--CRITICAL)"></i>Critical</span><span class="t">&ge; 75%</span></div>
+        <div class="row"><span style="display:flex;align-items:center;gap:8px"><i class="sw" style="background:var(--HIGH)"></i>High</span><span class="t">50&ndash;75%</span></div>
+        <div class="row"><span style="display:flex;align-items:center;gap:8px"><i class="sw" style="background:var(--MODERATE)"></i>Moderate</span><span class="t">25&ndash;50%</span></div>
+        <div class="row"><span style="display:flex;align-items:center;gap:8px"><i class="sw" style="background:var(--LOW)"></i>Low</span><span class="t">&lt; 25%</span></div>
+        <div class="small" style="border-top:1px solid var(--border);padding-top:6px;margin-top:2px;font-size:11px;color:var(--ink-faint)">Dot size = capacity (MW)</div>
+      </div>
+      <div class="ov basemap" style="right:14px;bottom:26px">
+        <div class="seg" role="group" aria-label="Basemap">
+          <button type="button" data-base="sat" aria-pressed="true">Satellite</button>
+          <button type="button" data-base="terrain" aria-pressed="false">Terrain</button>
+          <button type="button" data-base="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-base="offline" aria-pressed="false" title="Works with no internet">Offline</button>
+        </div>
+      </div>
+      <div class="ov card rank" id="rank" style="left:14px;bottom:22px"></div>
+      <aside class="drawer" id="drawer" aria-label="Plant details" aria-hidden="true"></aside>
+      <div class="ov card tlevent" id="tlEvent" hidden></div>
+      <div class="ov card tlbar" id="tlbar" hidden>
+        <div class="tlhead">
+          <button class="tlplay" id="tlPlay" type="button" aria-label="Play">&#9654;</button>
+          <div class="tltitle"><b id="tlTitle"></b><span id="tlTime"></span></div>
+          <label class="auto"><input type="checkbox" id="tlPauseAt" checked> Pause at events</label>
+          <div class="seg tlspeed" role="group" aria-label="Speed"><button type="button" data-sp="1" aria-pressed="false">1&times;</button><button type="button" data-sp="4" aria-pressed="true">4&times;</button><button type="button" data-sp="12" aria-pressed="false">12&times;</button></div>
+          <button class="btn" id="tlClose" type="button">Close</button>
+        </div>
+        <div class="tltrack"><svg id="tlSpark" aria-hidden="true"></svg><div class="tlmarks" id="tlMarks"></div><input type="range" id="tlRange" min="0" max="0" step="1" value="0" aria-label="Timeline position"></div>
+        <div class="tlaxis" id="tlAxis"></div>
+      </div>
+    </section>
+    <section class="chat" aria-label="Agents and chat">
+      <div class="stabs" role="tablist">
+        <button type="button" role="tab" data-tab="agents" aria-selected="true">Agents <span class="badge" id="qBadge" hidden></span></button>
+        <button type="button" role="tab" data-tab="ask" aria-selected="false">Ask Sentinel</button>
+      </div>
+      <div class="pane" id="pAgents">
+        <div class="ahead">
+          <p>4 rule-based agents watch the model's outputs and react to every scenario. Nothing goes out without your sign-off.</p>
+          <div class="actl">
+            <button class="btn gold" id="patrolBtn" type="button">Run patrol</button>
+            <label class="auto"><input type="checkbox" id="autoWatch" checked> Auto-watch scenarios</label>
+          </div>
+        </div>
+        <div class="agrid" id="agrid"></div>
+        <div class="abody">
+          <div class="smsbar" id="smsBar"></div>
+          <h4 class="lbl">Dispatch queue <span id="qCount"></span></h4>
+          <div id="queue"></div>
+          <h4 class="lbl">Agent log</h4>
+          <ol class="alog" id="alog"></ol>
+        </div>
+      </div>
+      <div class="pane" id="pAsk" hidden>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="compose">
+          <form id="form" autocomplete="off">
+            <input id="q" type="text" placeholder="e.g. What if a GLOF hits Rasuwagadhi?" aria-label="Ask a question">
+            <button class="btn gold" type="submit">Ask</button>
+          </form>
+          <div class="hint">Scripted commands on the model's real outputs. It can't make things up.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="modalRoot"></div>
