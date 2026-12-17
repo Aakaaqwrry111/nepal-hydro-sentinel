@@ -1092,6 +1092,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .m.a{position:relative;padding-left:30px}
 .m.a::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;border:1px solid var(--border-strong);background:#0c0e14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='190 600 1550 750'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='90'%3E%3Cpath d='M250 1100H398L563 845L662 1000L801 785L940 1005' stroke='%23f1f3f7'/%3E%3Cpath d='M940 1005C995 1090 1025 1145 1075 1145C1150 1145 1195 935 1300 935C1380 935 1420 1015 1482 1015C1560 1015 1612 905 1640 850' stroke='%2338bdf8'/%3E%3C/g%3E%3Ccircle cx='1645' cy='838' r='100' fill='%23ef4444'/%3E%3C/svg%3E") center/80% no-repeat}
 @media (max-width:900px){.brand .lgm{width:40px;height:12px}}
+
+/* ---------- plant photo card ---------- */
+.pimg{position:relative;width:100%;height:148px;border-radius:12px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:var(--shadow);background:#070b14;flex:none}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.pimg:hover img{transform:scale(1.04)}
+.pimg-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,10,19,.92) 0%,rgba(6,10,19,.4) 45%,rgba(6,10,19,.1) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:9px 12px;pointer-events:none}
+.pimg .ptag{align-self:flex-start;background:rgba(12,19,32,.82);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:auto}
+.pimg .pcap{font-size:11.5px;color:#f1f3f7;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+/* 2x2 grid for welcome guide */
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
+.gstep{display:flex;flex-direction:column;gap:8px;padding:14px 15px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-alt);box-shadow:var(--shadow)}
+.gstep .gh{display:flex;align-items:center;gap:10px}
+.gstep .gn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;font-weight:700;font-size:12px}
+.gstep b{font-size:14px;color:#f1f3f7}
+.gstep p{margin:0;font-size:12.5px;color:var(--ink-dim);line-height:1.45;flex:1}
+.gstep .btn{align-self:flex-start;margin-top:auto;padding:5px 12px;font-size:12px}
+@media (max-width:640px){.ggrid{grid-template-columns:1fr}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lgMark" viewBox="210 740 1510 450"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"><path d="M250 1100H398L563 845L662 1000L801 785L940 1005" stroke="#f1f3f7"/><path d="M940 1005C995 1090 1025 1145 1075 1145C1150 1145 1195 935 1300 935C1380 935 1420 1015 1482 1015C1560 1015 1612 905 1640 850" stroke="#38bdf8"/></g><circle cx="1645" cy="838" r="57" fill="#ef4444"/></symbol></defs></svg>
@@ -1252,7 +1270,9 @@ function seg(ax,x){ const n=ax.length; if(x<=ax[0]) return [0,0,0]; if(x>=ax[n-1
 function layerVal(arr,si,rs,ps){ const g=(r,p)=>arr[(si*R+r)*S+p]; const a=g(rs[0],ps[0])*(1-ps[2])+g(rs[0],ps[1])*ps[2]; const b=g(rs[1],ps[0])*(1-ps[2])+g(rs[1],ps[1])*ps[2]; return a*(1-rs[2])+b*rs[2]; }
 function score(pid,hz,s=sh(pid)){
   if(state.mode==="timeline") return tlScore(pid,hz);
-  const arr=D.grid[pid][hz].s, rs=seg(AX.rain,s.rain), ps=seg(AX.spike,s.spike);
+  const node = D.grid?.[pid]?.[hz];
+  if(!node || !node.s) return 0.1;
+  const arr=node.s, rs=seg(AX.rain,s.rain), ps=seg(AX.spike,s.spike);
   if(s.soil==null) return layerVal(arr,0,rs,ps);
   const ss=seg(AX.soil.slice(1),Math.min(Math.max(s.soil,.2),.5));
   return layerVal(arr,ss[0]+1,rs,ps)*(1-ss[2])+layerVal(arr,ss[1]+1,rs,ps)*ss[2];
@@ -1270,10 +1290,13 @@ function applyShocks(f,s){
 }
 const dval=(k,v,u)=>k==="doy_sin"?new Date(D.replay_as_of).toLocaleString("en-GB",{month:"long",timeZone:"UTC"}):(fmt(v)+" "+u).trim();
 function drivers(pid,hz,s=sh(pid)){
+  const node = D.grid?.[pid]?.[hz];
+  if(!node || !node.d) return [];
   const si = s.soil==null?0:1+near(AX.soil.slice(1),s.soil);
   const idx=(si*R+near(AX.rain,s.rain))*S+near(AX.spike,s.spike);
-  const f=applyShocks(D.baseFeatures[pid],s);
-  return D.grid[pid][hz].d[idx].map(([ki,v])=>{ const k=D.featKeys[ki]; return {key:k,label:D.featMeta[k].label,unit:D.featMeta[k].unit,value:f[k],shap:v,vtxt:dval(k,f[k],D.featMeta[k].unit)}; });
+  const f=applyShocks(D.baseFeatures[pid]||{},s);
+  const row = node.d[idx] || node.d[0] || [];
+  return row.map(([ki,v])=>{ const k=D.featKeys[ki]; return {key:k,label:D.featMeta[k]?.label||k,unit:D.featMeta[k]?.unit||"",value:f[k],shap:v,vtxt:dval(k,f[k],D.featMeta[k]?.unit||"")}; });
 }
 const npt = iso => new Date(iso).toLocaleString("en-GB",{timeZone:"Asia/Kathmandu",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 $("#replayTxt").textContent = "Replay \u00b7 "+npt(D.replay_as_of)+" NPT";
@@ -1846,7 +1869,7 @@ function liveHelp(msg, offline){
     :h("p",{class:"small",text:"The backend is running but couldn't fetch live weather (Open-Meteo or GloFAS). Check the internet connection, then try again."}),
     h("p",{class:"small",style:"margin-top:10px",text:"The replay keeps working with no backend and no internet."})));
 }
-async function setMode(m){
+async function setMode(m, silent=false){
   if(m==="timeline"){ liveReq++; if(state.mode==="timeline") return; clearInterval(liveTimer); liveTimer=null; tlEnter(); return; }
   if(state.mode==="timeline"){ liveReq++; tlExit(); if(m==="replay") return; }
   if(m==="replay"){
@@ -1870,7 +1893,7 @@ async function setMode(m){
     clearInterval(liveTimer); liveTimer=setInterval(()=>refreshLive(false),LIVE_EVERY_MS);
   } catch(e){
     log("sys","Live mode unavailable: "+e.message+" Staying on the replay.","warn");
-    liveHelp(e.message, e.offline);
+    if(!silent) liveHelp(e.message, e.offline);
   } finally { liveBusy=false; btn.textContent="Live"; }
 }
 async function refreshLive(force){
@@ -1889,7 +1912,9 @@ async function refreshLive(force){
 document.querySelectorAll(".modeseg button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 $("#refreshBtn").addEventListener("click",()=>refreshLive(true));
 modeChip();
-if(new URLSearchParams(location.search).get("mode")==="live") setTimeout(()=>setMode("live"),300);
+const qMode = new URLSearchParams(location.search).get("mode");
+const defaultMode = qMode || (location.protocol.startsWith("http") ? "live" : "replay");
+if(defaultMode === "live") setTimeout(()=>setMode("live", true), 200);
 
 /* ---------- timeline: hour-by-hour, out-of-sample playback of a real event ----------
    Data: frontend/mockup/timeline.json from ml/export_timeline.py. Scores come from leave-one-year-out
@@ -2239,6 +2264,52 @@ async function ask(t){ t=t.trim(); if(!t||busy) return; busy=true; addUser(t); t
 $("#form").addEventListener("submit",e=>{ e.preventDefault(); const i=$("#q"); const v=i.value; i.value=""; ask(v); });
 addBot({text:["Hi. I'm replaying **27 Sep 2024**, when floods damaged 22 hydropower plants across Nepal. Ask me anything about the 15 plants on the map."],chips:SUGGEST});
 
+/* plant photo / satellite imagery card */
+const PHOTOS = {
+  upper_tamakoshi: { u: "https://upload.wikimedia.org/wikipedia/commons/e/eb/%E0%A4%AE%E0%A4%BE%E0%A4%A5%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%8B_%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A5%8B%E0%A4%B6%E0%A5%80_%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2.png", c: "Upper Tamakoshi headworks & desander basin, Dolakha" },
+  kaligandaki_a: { u: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Kaligandaki_Hydro.jpg", c: "Kaligandaki A diversion dam & intake at Mirmi, Syangja" },
+  kulekhani_i: { u: "https://upload.wikimedia.org/wikipedia/commons/f/fa/%E0%A4%95%E0%A5%81%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%BE%E0%A4%A8%E0%A5%80_The_Kulekhani_Dam.jpg", c: "Kulekhani rockfill dam & Indra Sarowar reservoir, Makwanpur" },
+  middle_marsyangdi: { u: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Middle_Marshyandi_Hydro_Electricity_Dam_Udipur.jpg", c: "Middle Marsyangdi dam at Udipur, Lamjung" },
+  trishuli: { u: "https://upload.wikimedia.org/wikipedia/commons/7/71/Trishuli%2Bhydropower.jpg", c: "Trishuli barrage & intake gates, Nuwakot" },
+  devighat: { u: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Devghat_bridge.jpg", c: "Devighat tailrace & Trishuli river confluence, Nuwakot" },
+  chilime: { u: "https://upload.wikimedia.org/wikipedia/commons/9/97/Chilime_Dam.JPG", c: "Chilime headworks & intake weir, Rasuwa" }
+};
+
+function plantTile(lat, lon, z = 15) {
+  const x = Math.floor((lon + 180) / 360 * Math.pow(2, z));
+  const latRad = lat * Math.PI / 180;
+  const y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * Math.pow(2, z));
+  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+}
+
+function plantPhotoBanner(id) {
+  const dbody = drawer.querySelector(".dbody"); if (!dbody) return;
+  let box = $("#dPhoto");
+  if (!box) { box = h("div", { class: "pimg", id: "dPhoto" }); dbody.prepend(box); }
+  const p = PL[id]; if (!p) return;
+  const item = PHOTOS[id];
+  const src = item ? item.u : plantTile(p.lat, p.lon, 15);
+  const cap = item ? item.c : `${p.name} dam & gorge aerial view (${p.lat.toFixed(3)}°N, ${p.lon.toFixed(3)}°E)`;
+  const tag = item ? "Site photo" : "Satellite reconnaissance";
+  const img = h("img", { src, alt: cap, loading: "lazy" });
+  img.onerror = () => {
+    // If external wiki photo fails or user is offline, fall back to high-res aerial satellite tile
+    if (img.src !== plantTile(p.lat, p.lon, 15)) {
+      img.src = plantTile(p.lat, p.lon, 15);
+    } else {
+      box.style.display = "none";
+    }
+  };
+  box.style.display = "";
+  box.replaceChildren(
+    img,
+    h("div", { class: "pimg-ov" },
+      h("span", { class: "ptag", text: tag }),
+      h("span", { class: "pcap", text: cap })
+    )
+  );
+}
+
 /* ---------- usability layer: quick start, plain-English status, plant search, shortcuts ---------- */
 const LVWORD = {LOW:"low",MODERATE:"moderate",HIGH:"high",CRITICAL:"critical"};
 const WHEN = {flood_nowcast:"in the next 1 to 6 hours", landslide_72h:"in the next 1 to 3 days"};
@@ -2261,6 +2332,7 @@ function renderBrief(){
 /* plain-English summary at the top of the plant panel */
 function plainSummary(id){
   const dbody=drawer.querySelector(".dbody"); if(!dbody) return;
+  plantPhotoBanner(id);
   let box=$("#dPlain"); if(!box){ box=h("div",{class:"plain",id:"dPlain"}); dbody.prepend(box); }
   const f=score(id,"flood_nowcast"), l=score(id,"landslide_72h");
   const hz=l>f?"landslide_72h":"flood_nowcast", x=Math.max(f,l), lv=lvl(x);
@@ -2299,19 +2371,23 @@ modal=function(node){ if(!node.classList.contains("guide")) node.prepend(brandSt
 
 /* quick start guide */
 function openGuide(){
-  const step=(n,title,text,label,fn)=>h("div",{class:"gstep"},h("span",{class:"gn",text:n}),h("div",{},h("b",{text:title}),h("p",{text}),
-    h("button",{class:"btn",type:"button",onclick:()=>{ $("#modalRoot").replaceChildren(); fn(); }},label)));
+  const step=(n,title,text,label,fn)=>h("div",{class:"gstep"},
+    h("div",{class:"gh"},h("span",{class:"gn",text:n}),h("b",{text:title})),
+    h("p",{text}),
+    h("button",{class:"btn",type:"button",onclick:()=>{ $("#modalRoot").replaceChildren(); fn(); }},label));
   const top=ranked("overall")[0];
   modal(h("div",{class:"guide"},
     h("div",{class:"glogo"},brandMark(),h("div",{class:"wm",text:"SENTINEL"})),
     h("h2",{text:"Welcome to Sentinel"}),
     h("p",{class:"small",style:"margin-top:4px",text:"It warns 15 hydropower plants about floods (next 1 to 6 hours) and landslides (next 1 to 3 days). Each dot is a plant: colour shows risk, size shows capacity."}),
     h("div",{class:"lgd"},LV.slice().reverse().map(k=>h("span",{},h("i",{class:"sw",style:`background:${COLORS[k]}`}),LVWORD[k]))),
-    step("1","See the riskiest plant","Opens its risk, the reasons behind it and what to do.","Open "+PL[top].name,()=>openPlant(top)),
-    step("2","Try a what-if","Drag the rain or river sliders and watch every score change.","Open the simulator",()=>{ if(state.mode==="timeline") setMode("replay"); openPlant(top); setTimeout(()=>{ const s=$("#s_rain"); if(s) s.closest(".sec").scrollIntoView({behavior:"smooth",block:"start"}); },500); }),
-    step("3","Replay a real disaster","Watch the July 2025 Bhotekoshi flood hour by hour.","Play the 2025 flood",()=>setMode("timeline")),
-    step("4","Ask in plain English","Type questions like \u201cWhich plants are most at risk?\u201d","Open Ask Sentinel",()=>{ setTab("ask"); setTimeout(()=>$("#q").focus(),50); }),
-    h("p",{class:"small",style:"margin:12px 0 0",text:"Shortcuts: / search a plant \u00b7 Esc close \u00b7 ? this guide"})));
+    h("div",{class:"ggrid"},
+      step("1","See the riskiest plant","Opens its risk, the reasons behind it and what to do.","Open "+PL[top].name,()=>openPlant(top)),
+      step("2","Try a what-if","Drag the rain or river sliders and watch every score change.","Open the simulator",()=>{ if(state.mode==="timeline") setMode("replay"); openPlant(top); setTimeout(()=>{ const s=$("#s_rain"); if(s) s.closest(".sec").scrollIntoView({behavior:"smooth",block:"start"}); },500); }),
+      step("3","Replay a real disaster","Watch the July 2025 Bhotekoshi flood hour by hour.","Play the 2025 flood",()=>setMode("timeline")),
+      step("4","Ask in plain English","Type questions like \u201cWhich plants are most at risk?\u201d","Open Ask Sentinel",()=>{ setTab("ask"); setTimeout(()=>$("#q").focus(),50); })
+    )
+  ));
 }
 $("#helpBtn").addEventListener("click",openGuide);
 document.addEventListener("keydown",e=>{

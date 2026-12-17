@@ -1,0 +1,128 @@
+[
+ {
+  "date": "2024-09-27",
+  "plant": "upper_tamakoshi",
+  "what": "Sept 2024 floods: headbox + powerhouse damaged",
+  "kind": "rain",
+  "flood_nowcast": {
+   "peak_score": 0.101,
+   "peak_percentile_of_plant_history": 88.81,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  },
+  "landslide_72h": {
+   "peak_score": 0.167,
+   "peak_percentile_of_plant_history": 93.62,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  }
+ },
+ {
+  "date": "2024-09-27",
+  "plant": "khimti_i",
+  "what": "Sept 2024 floods, Bagmati/Koshi (regional)",
+  "kind": "rain",
+  "flood_nowcast": {
+   "peak_score": 0.108,
+   "peak_percentile_of_plant_history": 89.48,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  },
+  "landslide_72h": {
+   "peak_score": 0.609,
+   "peak_percentile_of_plant_history": 98.85,
+   "first_HIGH_at": "2024-09-27 20:00:00",
+   "lead_hours_before_event_day": -20.0
+  }
+ },
+ {
+  "date": "2024-09-27",
+  "plant": "kulekhani_i",
+  "what": "Sept 2024 floods, Makwanpur (regional)",
+  "kind": "rain",
+  "flood_nowcast": {
+   "peak_score": 0.956,
+   "peak_percentile_of_plant_history": 99.89,
+   "first_HIGH_at": "2024-09-27 00:00:00",
+   "lead_hours_before_event_day": 0.0
+  },
+  "landslide_72h": {
+   "peak_score": 0.999,
+   "peak_percentile_of_plant_history": 99.94,
+   "first_HIGH_at": "2024-09-27 08:00:00",
+   "lead_hours_before_event_day": -8.0
+  }
+ },
+ {
+  "date": "2023-06-17",
+  "plant": "arun_iii",
+  "what": "Jun 2023 Sankhuwasabha floods (Hewa/Piluwa hydros hit, nearby)",
+  "kind": "rain",
+  "flood_nowcast": {
+   "peak_score": 0.442,
+   "peak_percentile_of_plant_history": 97.63,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  },
+  "landslide_72h": {
+   "peak_score": 0.075,
+   "peak_percentile_of_plant_history": 87.96,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  }
+ },
+ {
+  "date": "2014-08-02",
+  "plant": "upper_bhotekoshi",
+  "what": "Jure landslide, Sunkoshi (downstream, nearby)",
+  "kind": "rain",
+  "flood_nowcast": {
+   "peak_score": 0.17,
+   "peak_percentile_of_plant_history": 93.68,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  },
+  "landslide_72h": {
+   "peak_score": 0.043,
+   "peak_percentile_of_plant_history": 88.39,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  }
+ },
+ {
+  "date": "2016-07-05",
+  "plant": "upper_bhotekoshi",
+  "what": "Bhotekoshi GLOF hit the plant",
+  "kind": "glof",
+  "flood_nowcast": {
+   "peak_score": 0.22,
+   "peak_percentile_of_plant_history": 95.68,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  },
+  "landslide_72h": {
+   "peak_score": 0.462,
+   "peak_percentile_of_plant_history": 98.45,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  }
+ },
+ {
+  "date": "2025-07-08",
+  "plant": "rasuwagadhi",
+  "what": "Lhende GLOF swept away dam (supraglacial lake, Tibet)",
+  "kind": "glof",
+  "flood_nowcast": {
+   "peak_score": 0.069,
+   "peak_percentile_of_plant_history": 87.06,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  },
+  "landslide_72h": {
+   "peak_score": 0.013,
+   "peak_percentile_of_plant_history": 84.7,
+   "first_HIGH_at": null,
+   "lead_hours_before_event_day": null
+  }
+ }
+]

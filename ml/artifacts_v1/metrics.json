@@ -1,0 +1,38 @@
+{
+ "flood_nowcast": {
+  "train_pos_rate": 0.036,
+  "test_pos_rate": 0.0132,
+  "auc": 0.993,
+  "pr_auc": 0.771,
+  "features": [
+   "precip_1h_mm",
+   "precip_3h_mm",
+   "precip_6h_mm",
+   "precip_24h_mm",
+   "precip_max1h_24h_mm",
+   "soil_moisture_0_7cm",
+   "discharge_m3s",
+   "discharge_change_1d_pct",
+   "discharge_ratio_p95",
+   "temp_2m_c"
+  ],
+  "backend": "xgboost"
+ },
+ "landslide_72h": {
+  "train_pos_rate": 0.0228,
+  "test_pos_rate": 0.0159,
+  "auc": 0.939,
+  "pr_auc": 0.142,
+  "features": [
+   "precip_24h_mm",
+   "precip_72h_mm",
+   "precip_7d_mm",
+   "soil_moisture_0_7cm",
+   "soil_moisture_7_28cm",
+   "relief_1km_m",
+   "slope_deg",
+   "elevation_m"
+  ],
+  "backend": "xgboost"
+ }
+}

@@ -1,0 +1,683 @@
+{
+ "contract_version": "0.1.0",
+ "generated_at": "2026-12-17T08:02:37.956698+00:00",
+ "data_mode": "cached",
+ "replay_as_of": "2024-09-27T12:00:00+00:00",
+ "plants": [
+  {
+   "id": "arun_iii",
+   "name": "Arun III",
+   "capacity_mw": 900,
+   "type": "ROR",
+   "status": "unknown",
+   "river": "Arun",
+   "basin": "Koshi",
+   "district": "Sankhuwasabha",
+   "lat": 27.5106,
+   "lon": 87.1941,
+   "coord_point": "dam",
+   "coord_confidence": "high",
+   "coord_source": "https://en.wikipedia.org/wiki/Arun_III",
+   "elevation_m": 550,
+   "slope_deg": 1.5,
+   "relief_1km_m": 302,
+   "glof_exposed": null,
+   "notes": "VERIFY status (was under construction). 70 m concrete gravity dam. Largest plant on the map.",
+   "glofas_lat": 27.4606,
+   "glofas_lon": 87.1441,
+   "glofas_median_m3s": 282.5,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 0.9,
+    "precip_24h_mm": 60.499999999999986,
+    "precip_72h_mm": 95.5,
+    "soil_moisture_0_7cm": 0.427,
+    "discharge_m3s": 523.81,
+    "discharge_change_1d_pct": 38.77967359050443
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.2289,
+     "level": "LOW",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.1707,
+     "level": "LOW",
+     "horizon": "24-72h"
+    },
+    "overall_level": "LOW"
+   }
+  },
+  {
+   "id": "chilime",
+   "name": "Chilime",
+   "capacity_mw": 22.1,
+   "type": "PROR",
+   "status": "operational",
+   "river": "Chilime Khola",
+   "basin": "Gandaki",
+   "district": "Rasuwa",
+   "lat": 28.1806,
+   "lon": 85.3076,
+   "coord_point": "headworks",
+   "coord_confidence": "high",
+   "coord_source": "https://mapcarta.com/N4352711189",
+   "elevation_m": 1708,
+   "slope_deg": 10.4,
+   "relief_1km_m": 328,
+   "glof_exposed": null,
+   "notes": "",
+   "glofas_lat": 28.1806,
+   "glofas_lon": 85.3076,
+   "glofas_median_m3s": 6.1,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 7.6,
+    "precip_24h_mm": 100.60000000000001,
+    "precip_72h_mm": 124.09999999999997,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 68.98,
+    "discharge_change_1d_pct": 25.190562613430135
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.5561,
+     "level": "HIGH",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.6247,
+     "level": "HIGH",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  },
+  {
+   "id": "devighat",
+   "name": "Devighat",
+   "capacity_mw": 15,
+   "type": "ROR",
+   "status": "operational",
+   "river": "Trishuli",
+   "basin": "Gandaki",
+   "district": "Nuwakot",
+   "lat": 27.8882,
+   "lon": 85.134,
+   "coord_point": "plant",
+   "coord_confidence": "medium",
+   "coord_source": "https://en.wikipedia.org/wiki/Devighat_Hydropower_Station",
+   "elevation_m": 509,
+   "slope_deg": 5.9,
+   "relief_1km_m": 106,
+   "glof_exposed": null,
+   "notes": "Cascade on Trishuli tailrace, no separate diversion weir.",
+   "glofas_lat": 27.8882,
+   "glofas_lon": 85.084,
+   "glofas_median_m3s": 75.7,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 7.0,
+    "precip_24h_mm": 114.39999999999998,
+    "precip_72h_mm": 141.2,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 485.41,
+    "discharge_change_1d_pct": 21.95618310637657
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.4365,
+     "level": "MODERATE",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.6556,
+     "level": "HIGH",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  },
+  {
+   "id": "kaligandaki_a",
+   "name": "Kaligandaki A",
+   "capacity_mw": 144,
+   "type": "PROR",
+   "status": "operational",
+   "river": "Kali Gandaki",
+   "basin": "Gandaki",
+   "district": "Syangja",
+   "lat": 27.9791,
+   "lon": 83.5805,
+   "coord_point": "dam",
+   "coord_confidence": "high",
+   "coord_source": "https://en.wikipedia.org/wiki/Kaligandaki_A_Hydroelectric_Power_Station",
+   "elevation_m": 521,
+   "slope_deg": 13.7,
+   "relief_1km_m": 303,
+   "glof_exposed": null,
+   "notes": "Dam at Mirmi; powerhouse ~6-7 km downstream at Beltari. Known heavy monsoon sediment load.",
+   "glofas_lat": 27.9291,
+   "glofas_lon": 83.6305,
+   "glofas_median_m3s": 137.2,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 4.2,
+    "precip_24h_mm": 203.0,
+    "precip_72h_mm": 218.9,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 898.5,
+    "discharge_change_1d_pct": 37.460987699651184
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.659,
+     "level": "HIGH",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.9979,
+     "level": "CRITICAL",
+     "horizon": "24-72h"
+    },
+    "overall_level": "CRITICAL"
+   }
+  },
+  {
+   "id": "khimti_i",
+   "name": "Khimti I",
+   "capacity_mw": 60,
+   "type": "ROR",
+   "status": "operational",
+   "river": "Khimti Khola",
+   "basin": "Koshi",
+   "district": "Dolakha",
+   "lat": 27.5501,
+   "lon": 86.169,
+   "coord_point": "plant",
+   "coord_confidence": "medium",
+   "coord_source": "https://en.wikipedia.org/wiki/Khimti_I_Hydropower_Plant",
+   "elevation_m": 1323,
+   "slope_deg": 13.9,
+   "relief_1km_m": 290,
+   "glof_exposed": null,
+   "notes": "Sources disagree; this is the most-cited point.",
+   "glofas_lat": 27.5501,
+   "glofas_lon": 86.169,
+   "glofas_median_m3s": 9.6,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 2.2,
+    "precip_24h_mm": 110.7,
+    "precip_72h_mm": 138.00000000000003,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 56.54,
+    "discharge_change_1d_pct": 32.56740914419696
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.5934,
+     "level": "HIGH",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.6556,
+     "level": "HIGH",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  },
+  {
+   "id": "kulekhani_i",
+   "name": "Kulekhani I",
+   "capacity_mw": 60,
+   "type": "STORAGE",
+   "status": "operational",
+   "river": "Kulekhani Khola",
+   "basin": "Bagmati",
+   "district": "Makwanpur",
+   "lat": 27.5903,
+   "lon": 85.1558,
+   "coord_point": "dam",
+   "coord_confidence": "high",
+   "coord_source": "https://en.wikipedia.org/wiki/Kulekhani_Reservoir",
+   "elevation_m": 1534,
+   "slope_deg": 18.2,
+   "relief_1km_m": 298,
+   "glof_exposed": false,
+   "notes": "Nepal's only major storage reservoir (Indra Sarobar). Mid-hills, no glacial source.",
+   "glofas_lat": 27.5903,
+   "glofas_lon": 85.1558,
+   "glofas_median_m3s": 1.9,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 14.4,
+    "precip_24h_mm": 183.8,
+    "precip_72h_mm": 220.4,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 129.02,
+    "discharge_change_1d_pct": 458.5281385281386
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.9738,
+     "level": "CRITICAL",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.9979,
+     "level": "CRITICAL",
+     "horizon": "24-72h"
+    },
+    "overall_level": "CRITICAL"
+   }
+  },
+  {
+   "id": "marsyangdi",
+   "name": "Marsyangdi",
+   "capacity_mw": 69,
+   "type": "PROR",
+   "status": "operational",
+   "river": "Marsyangdi",
+   "basin": "Gandaki",
+   "district": "Tanahun",
+   "lat": 27.911,
+   "lon": 84.5,
+   "coord_point": "license_range_mid",
+   "coord_confidence": "low",
+   "coord_source": "https://en.wikipedia.org/wiki/Marsyangdi_Hydropower_Station",
+   "elevation_m": 410,
+   "slope_deg": 18.6,
+   "relief_1km_m": 290,
+   "glof_exposed": null,
+   "notes": "VERIFY: lat is DoED license-range midpoint, lon is approximate. Plant at Aanbu Khaireni.",
+   "glofas_lat": 27.861,
+   "glofas_lon": 84.5,
+   "glofas_median_m3s": 324.5,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 3.7,
+    "precip_24h_mm": 135.6,
+    "precip_72h_mm": 154.5,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 1827.1,
+    "discharge_change_1d_pct": 22.19443032556645
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.4655,
+     "level": "MODERATE",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.777,
+     "level": "CRITICAL",
+     "horizon": "24-72h"
+    },
+    "overall_level": "CRITICAL"
+   }
+  },
+  {
+   "id": "middle_marsyangdi",
+   "name": "Middle Marsyangdi",
+   "capacity_mw": 70,
+   "type": "PROR",
+   "status": "operational",
+   "river": "Marsyangdi",
+   "basin": "Gandaki",
+   "district": "Lamjung",
+   "lat": 28.1888,
+   "lon": 84.4197,
+   "coord_point": "dam",
+   "coord_confidence": "high",
+   "coord_source": "https://www.gem.wiki/Madhya_Marsyangdi_hydroelectric_plant",
+   "elevation_m": 621,
+   "slope_deg": 6.7,
+   "relief_1km_m": 201,
+   "glof_exposed": null,
+   "notes": "",
+   "glofas_lat": 28.1388,
+   "glofas_lon": 84.3697,
+   "glofas_median_m3s": 87.2,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 5.2,
+    "precip_24h_mm": 87.99999999999999,
+    "precip_72h_mm": 104.0,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 389.84,
+    "discharge_change_1d_pct": 5.45336507249512
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.1922,
+     "level": "LOW",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.3988,
+     "level": "MODERATE",
+     "horizon": "24-72h"
+    },
+    "overall_level": "MODERATE"
+   }
+  },
+  {
+   "id": "rasuwagadhi",
+   "name": "Rasuwagadhi",
+   "capacity_mw": 111,
+   "type": "ROR",
+   "status": "operational",
+   "river": "Bhotekoshi (Trishuli headwaters)",
+   "basin": "Gandaki",
+   "district": "Rasuwa",
+   "lat": 28.2561,
+   "lon": 85.3701,
+   "coord_point": "license_center",
+   "coord_confidence": "medium",
+   "coord_source": "https://hydro.sandeepkafle.com.np/p/71-rasuwagadhi.html",
+   "elevation_m": 1899,
+   "slope_deg": 30.1,
+   "relief_1km_m": 556,
+   "glof_exposed": null,
+   "notes": "Headworks ~400 m below Kerung Khola / Lende Khola confluence.",
+   "glofas_lat": 28.2061,
+   "glofas_lon": 85.3201,
+   "glofas_median_m3s": 27.6,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 7.3,
+    "precip_24h_mm": 114.10000000000002,
+    "precip_72h_mm": 137.1,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 176.42,
+    "discharge_change_1d_pct": 17.05925286974983
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.4951,
+     "level": "MODERATE",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.6372,
+     "level": "HIGH",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  },
+  {
+   "id": "solu_dudhkoshi",
+   "name": "Solu Dudhkoshi",
+   "capacity_mw": 86,
+   "type": "ROR",
+   "status": "operational",
+   "river": "Solu Khola",
+   "basin": "Koshi",
+   "district": "Solukhumbu",
+   "lat": 27.3925,
+   "lon": 86.6567,
+   "coord_point": "license_range_mid",
+   "coord_confidence": "medium",
+   "coord_source": "https://sahasurja.com/project/solu-khola-dudhkoshi-hydro-electric-project-86mw/",
+   "elevation_m": 1541,
+   "slope_deg": 18.6,
+   "relief_1km_m": 348,
+   "glof_exposed": null,
+   "notes": "Project docs put headworks at 1264 m near Gairigaun; DEM point is the license midpoint, not the headworks.",
+   "glofas_lat": 27.3925,
+   "glofas_lon": 86.6567,
+   "glofas_median_m3s": 1.6,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 1.6,
+    "precip_24h_mm": 86.5,
+    "precip_72h_mm": 152.3,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 5.95,
+    "discharge_change_1d_pct": 106.59722222222223
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.6035,
+     "level": "HIGH",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.6325,
+     "level": "HIGH",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  },
+  {
+   "id": "trishuli",
+   "name": "Trishuli",
+   "capacity_mw": 24,
+   "type": "PROR",
+   "status": "operational",
+   "river": "Trishuli",
+   "basin": "Gandaki",
+   "district": "Nuwakot",
+   "lat": 27.9464,
+   "lon": 85.1661,
+   "coord_point": "plant",
+   "coord_confidence": "medium",
+   "coord_source": "https://en.wikipedia.org/wiki/Trishuli_Hydropower_Station",
+   "elevation_m": 713,
+   "slope_deg": 17.8,
+   "relief_1km_m": 315,
+   "glof_exposed": null,
+   "notes": "Devighat runs on Trishuli's tailrace (cascade).",
+   "glofas_lat": 27.9464,
+   "glofas_lon": 85.1161,
+   "glofas_median_m3s": 57.1,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 7.0,
+    "precip_24h_mm": 114.4,
+    "precip_72h_mm": 141.2,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 367.98,
+    "discharge_change_1d_pct": 20.57011795543906
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.4524,
+     "level": "MODERATE",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.6556,
+     "level": "HIGH",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  },
+  {
+   "id": "upper_bhotekoshi",
+   "name": "Upper Bhotekoshi",
+   "capacity_mw": 45,
+   "type": "ROR",
+   "status": "operational",
+   "river": "Bhotekoshi",
+   "basin": "Koshi",
+   "district": "Sindhupalchok",
+   "lat": 27.9389,
+   "lon": 85.945,
+   "coord_point": "dam",
+   "coord_confidence": "high",
+   "coord_source": "https://www.gem.wiki/Upper_Bhote_Koshi_hydroelectric_plant",
+   "elevation_m": 1448,
+   "slope_deg": 6.0,
+   "relief_1km_m": 261,
+   "glof_exposed": true,
+   "notes": "Near Tatopani, close to China border. Damaged by the July 2016 Bhotekoshi GLOF.",
+   "glofas_lat": 27.8889,
+   "glofas_lon": 85.895,
+   "glofas_median_m3s": 23.0,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 6.0,
+    "precip_24h_mm": 93.49999999999999,
+    "precip_72h_mm": 111.30000000000003,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 139.6,
+    "discharge_change_1d_pct": 38.40967677969462
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.6058,
+     "level": "HIGH",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.4816,
+     "level": "MODERATE",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  },
+  {
+   "id": "upper_marsyangdi_a",
+   "name": "Upper Marsyangdi A",
+   "capacity_mw": 50,
+   "type": "ROR",
+   "status": "operational",
+   "river": "Marsyangdi",
+   "basin": "Gandaki",
+   "district": "Lamjung",
+   "lat": 28.3049,
+   "lon": 84.3842,
+   "coord_point": "license_range_mid",
+   "coord_confidence": "medium",
+   "coord_source": "https://www.gem.wiki/Upper_Marsyangdi_A_hydroelectric_plant",
+   "elevation_m": 1099,
+   "slope_deg": 32.5,
+   "relief_1km_m": 509,
+   "glof_exposed": null,
+   "notes": "Bhulbhule / Bahundada / Khudi area.",
+   "glofas_lat": 28.2549,
+   "glofas_lon": 84.3342,
+   "glofas_median_m3s": 64.7,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 2.2,
+    "precip_24h_mm": 84.19999999999997,
+    "precip_72h_mm": 98.59999999999997,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 284.76,
+    "discharge_change_1d_pct": 5.701559020044544
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.2487,
+     "level": "LOW",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.3914,
+     "level": "MODERATE",
+     "horizon": "24-72h"
+    },
+    "overall_level": "MODERATE"
+   }
+  },
+  {
+   "id": "upper_tamakoshi",
+   "name": "Upper Tamakoshi",
+   "capacity_mw": 456,
+   "type": "PROR",
+   "status": "operational",
+   "river": "Tamakoshi",
+   "basin": "Koshi",
+   "district": "Dolakha",
+   "lat": 27.924,
+   "lon": 86.2139,
+   "coord_point": "dam",
+   "coord_confidence": "high",
+   "coord_source": "https://en.wikipedia.org/wiki/Upper_Tamakoshi_Hydroelectric_Project",
+   "elevation_m": 2018,
+   "slope_deg": 13.6,
+   "relief_1km_m": 527,
+   "glof_exposed": true,
+   "notes": "Tsho Rolpa glacial lake upstream in Rolwaling valley.",
+   "glofas_lat": 27.874,
+   "glofas_lon": 86.1639,
+   "glofas_median_m3s": 14.4,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 2.0,
+    "precip_24h_mm": 43.5,
+    "precip_72h_mm": 70.7,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 110.17,
+    "discharge_change_1d_pct": 16.582010582010586
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.4107,
+     "level": "MODERATE",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.1941,
+     "level": "LOW",
+     "horizon": "24-72h"
+    },
+    "overall_level": "MODERATE"
+   }
+  },
+  {
+   "id": "upper_trishuli_3a",
+   "name": "Upper Trishuli 3A",
+   "capacity_mw": 60,
+   "type": "ROR",
+   "status": "operational",
+   "river": "Trishuli",
+   "basin": "Gandaki",
+   "district": "Rasuwa",
+   "lat": 28.046,
+   "lon": 85.198,
+   "coord_point": "license_range_mid",
+   "coord_confidence": "medium",
+   "coord_source": "https://doed.gov.np/pages/powerplantsmorethan1/",
+   "elevation_m": 1008,
+   "slope_deg": 33.8,
+   "relief_1km_m": 540,
+   "glof_exposed": null,
+   "notes": "Rasuwa/Nuwakot border, headworks near Salletar.",
+   "glofas_lat": 27.996,
+   "glofas_lon": 85.148,
+   "glofas_median_m3s": 56.7,
+   "current": {
+    "observed_at": "2024-09-27T12:00:00+00:00",
+    "precip_1h_mm": 8.8,
+    "precip_24h_mm": 112.40000000000002,
+    "precip_72h_mm": 134.4,
+    "soil_moisture_0_7cm": 0.43,
+    "discharge_m3s": 366.28,
+    "discharge_change_1d_pct": 20.848592827213032
+   },
+   "risks": {
+    "flood_nowcast": {
+     "score": 0.5242,
+     "level": "HIGH",
+     "horizon": "1-6h"
+    },
+    "landslide_72h": {
+     "score": 0.6101,
+     "level": "HIGH",
+     "horizon": "24-72h"
+    },
+    "overall_level": "HIGH"
+   }
+  }
+ ]
+}

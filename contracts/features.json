@@ -1,0 +1,74 @@
+{
+  "_note": "Single source of truth for feature ORDER and NAMES. ml/train_model.py trains in this order; ml/inference.py builds vectors in this order; frontend shows `label`. Changing anything here = bump version and tell all 3.",
+  "version": "0.2.0",
+  "models": {
+    "flood_nowcast": {
+      "horizon": "1-6h",
+      "features": [
+        "precip_1h_mm",
+        "precip_3h_mm",
+        "precip_6h_mm",
+        "precip_24h_mm",
+        "precip_max1h_24h_mm",
+        "precip_reg_6h_mm",
+        "precip_reg_24h_mm",
+        "precip_reg_72h_mm",
+        "soil_moisture_0_7cm",
+        "discharge_change_1d_pct",
+        "discharge_change_3d_pct",
+        "discharge_ratio_p95",
+        "temp_2m_c",
+        "doy_sin",
+        "doy_cos"
+      ]
+    },
+    "landslide_72h": {
+      "horizon": "24-72h",
+      "features": [
+        "precip_24h_mm",
+        "precip_72h_mm",
+        "precip_7d_mm",
+        "precip_api14d_mm",
+        "precip_id_ratio",
+        "precip_reg_24h_mm",
+        "precip_reg_72h_mm",
+        "soil_moisture_0_7cm",
+        "soil_moisture_7_28cm",
+        "doy_sin",
+        "doy_cos"
+      ]
+    }
+  },
+  "features": {
+    "precip_1h_mm":            { "label": "Rain, last 1h",                    "unit": "mm",    "source": "open-meteo hourly precipitation at plant cell" },
+    "precip_3h_mm":            { "label": "Rain, last 3h",                    "unit": "mm",    "source": "rolling sum" },
+    "precip_6h_mm":            { "label": "Rain, last 6h",                    "unit": "mm",    "source": "rolling sum" },
+    "precip_24h_mm":           { "label": "Rain, last 24h",                   "unit": "mm",    "source": "rolling sum" },
+    "precip_72h_mm":           { "label": "Rain, last 72h",                   "unit": "mm",    "source": "rolling sum" },
+    "precip_7d_mm":            { "label": "Rain, last 7 days",                "unit": "mm",    "source": "rolling sum" },
+    "precip_max1h_24h_mm":     { "label": "Peak hourly rain (24h)",           "unit": "mm",    "source": "rolling max" },
+    "precip_reg_6h_mm":        { "label": "Catchment rain, last 6h",          "unit": "mm",    "source": "mean of plant cell + 4 cells at +/-0.25 deg" },
+    "precip_reg_24h_mm":       { "label": "Catchment rain, last 24h",         "unit": "mm",    "source": "mean of plant cell + 4 cells at +/-0.25 deg" },
+    "precip_reg_72h_mm":       { "label": "Catchment rain, last 72h",         "unit": "mm",    "source": "mean of plant cell + 4 cells at +/-0.25 deg" },
+    "precip_api14d_mm":        { "label": "Antecedent rain index",            "unit": "mm",    "source": "exp-decayed rain sum, k=0.9/day" },
+    "precip_id_ratio":         { "label": "Rain vs Nepal landslide threshold", "unit": "x",    "source": "max over D of rain/(73.90*D^0.21), Dahal & Hasegawa 2008. >=1 = trigger line crossed" },
+    "soil_moisture_0_7cm":     { "label": "Topsoil moisture",                 "unit": "m3/m3", "source": "open-meteo hourly soil_moisture_0_to_7cm" },
+    "soil_moisture_7_28cm":    { "label": "Subsoil moisture",                 "unit": "m3/m3", "source": "open-meteo hourly soil_moisture_7_to_28cm" },
+    "discharge_m3s":           { "label": "River discharge",                  "unit": "m3/s",  "source": "GloFAS daily, forward-filled. Display only, not a model input" },
+    "discharge_change_1d_pct": { "label": "Discharge change vs yesterday",    "unit": "%",     "source": "daily pct change" },
+    "discharge_change_3d_pct": { "label": "Discharge change vs 3 days ago",   "unit": "%",     "source": "3-day pct change" },
+    "discharge_ratio_p95":     { "label": "Discharge vs plant's 95th pct",    "unit": "x",     "source": "discharge / per-plant historical p95" },
+    "temp_2m_c":               { "label": "Air temperature",                  "unit": "C",     "source": "open-meteo hourly temperature_2m (snowmelt proxy)" },
+    "doy_sin":                 { "label": "Season (monsoon timing)",          "unit": "",      "source": "sin(2*pi*day_of_year/365.25)" },
+    "doy_cos":                 { "label": "Season (monsoon timing)",          "unit": "",      "source": "cos(2*pi*day_of_year/365.25)" },
+    "relief_1km_m":            { "label": "Local relief (1 km)",              "unit": "m",     "source": "plants_nepal.json (static)" },
+    "slope_deg":               { "label": "Terrain slope",                    "unit": "deg",   "source": "plants_nepal.json (static)" },
+    "elevation_m":             { "label": "Elevation",                        "unit": "m",     "source": "plants_nepal.json (static)" }
+  },
+  "risk_levels": [
+    { "level": "LOW",      "min": 0.00, "max": 0.25, "color": "#16a34a" },
+    { "level": "MODERATE", "min": 0.25, "max": 0.50, "color": "#eab308" },
+    { "level": "HIGH",     "min": 0.50, "max": 0.75, "color": "#f97316" },
+    { "level": "CRITICAL", "min": 0.75, "max": 1.01, "color": "#dc2626" }
+  ]
+}
