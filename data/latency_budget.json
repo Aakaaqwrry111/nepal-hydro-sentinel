@@ -1,0 +1,174 @@
+{
+  "version": "1.0",
+  "units": "minutes",
+  "t0": "Onset of the physical event (mass movement or earthquake). 26 Aug 2026: collapse at 08:37 NPT (reported).",
+  "status_legend": {
+    "VERIFIED": "Read from this repo's code; file and line given.",
+    "ASSUMPTION": "Not verifiable from this repo. Value is our estimate; a source is given where one exists. Verify before quoting.",
+    "DEFINITION": "Fixed by how the timeline is defined."
+  },
+  "important": "The seismic feed is built: the page polls USGS and EMSC every 60 s (frontend/mockup/src/seismic.js, data/seismic_feed.json). How fast the catalogues publish is still an ASSUMPTION.",
+  "stages": [
+    {
+      "id": "physical_event",
+      "label": "Physical event",
+      "min": 0,
+      "typical": 0,
+      "max": 0,
+      "status": "DEFINITION",
+      "why": "Defines t = 0: the collapse or quake starts here and the seismic signal is emitted at once."
+    },
+    {
+      "id": "seismic_detection",
+      "label": "Seismic detection",
+      "min": 0.5,
+      "typical": 1,
+      "max": 3,
+      "status": "ASSUMPTION",
+      "why": "Waves must reach and be picked at regional stations. NEMRC recorded the 26 Aug signal (Kathmandu Post, 2 Sep 2026) but its pick time isn't published.",
+      "source": "https://kathmandupost.com/national/2026/09/02/nepal-sent-its-disaster-alert-38-minutes-after-the-glacier-collapse-it-wasn-t-enough"
+    },
+    {
+      "id": "catalogue_publication",
+      "label": "Catalogue publication (USGS)",
+      "min": 5,
+      "typical": 20,
+      "max": 60,
+      "status": "ASSUMPTION",
+      "why": "USGS says international events are posted on average within about 20 min. Min and max are our estimates; M4.4 is below USGS's global completeness level of M4.5, so posting can be slower or absent. NEMRC did not publish the 26 Aug signal because it didn't look like an earthquake.",
+      "source": "https://www.usgs.gov/faqs/how-quickly-earthquake-information-posted-usgs-website-and-sent-out-earthquake-notification"
+    },
+    {
+      "id": "sentinel_poll",
+      "label": "SENTINEL seismic poll",
+      "min": 0,
+      "typical": 0.5,
+      "max": 1,
+      "status": "VERIFIED",
+      "status_note": "Interval VERIFIED from code; request duration not measured (capped by the 15 s timeout, seismic.js:29).",
+      "why": "The page polls both catalogues every 60 s (poll_seconds in data/seismic_feed.json, used at frontend/mockup/src/seismic.js:8 and :154). Worst case one full interval; typical is the mean wait (30 s). The weather path still refreshes on the 30 + 15 min cycle (backend/main.py:45, frontend/mockup/src/live.js:7), but quakes no longer wait for it.",
+      "files": [
+        "data/seismic_feed.json",
+        "frontend/mockup/src/seismic.js:8",
+        "frontend/mockup/src/seismic.js:154",
+        "frontend/mockup/src/seismic.js:29"
+      ]
+    },
+    {
+      "id": "alert_logic",
+      "label": "Alert logic (4 agents)",
+      "min": 0.036,
+      "typical": 0.036,
+      "max": 0.072,
+      "status": "VERIFIED",
+      "why": "Each of 4 agent steps waits 380 + 160 ms (frontend/mockup/src/agents.js:57) = 2.16 s per run; a run already in progress queues one re-run (agents.js:60, :114), so at most 4.32 s.",
+      "files": [
+        "frontend/mockup/src/agents.js:57",
+        "frontend/mockup/src/agents.js:60",
+        "frontend/mockup/src/agents.js:114"
+      ],
+      "status_note": "For a quake, the Seismic log line is written in the same poll; no alert draft is created automatically, so the engineer acts from the log."
+    },
+    {
+      "id": "engineer_signoff",
+      "label": "Engineer sign-off",
+      "min": 1,
+      "typical": 5,
+      "max": 30,
+      "status": "ASSUMPTION",
+      "why": "Dispatch needs a human click on Approve & send (agents.js approve). The repo sends no push notification for drafts, so the engineer has to be watching the dashboard. Values are our estimates, not measured.",
+      "files": [
+        "frontend/mockup/src/agents.js:181"
+      ]
+    },
+    {
+      "id": "sms_dispatch",
+      "label": "SMS dispatch",
+      "min": 0.05,
+      "typical": 0.5,
+      "max": 5,
+      "status": "ASSUMPTION",
+      "status_note": "15 s request timeout VERIFIED; handset delivery time is an ASSUMPTION.",
+      "why": "The backend call to the SMS or Telegram API times out at 15 s (backend/notify.py:122, :136, :148, :158). Time from the gateway to the phone isn't measurable from the repo.",
+      "files": [
+        "backend/notify.py:122",
+        "backend/notify.py:136",
+        "backend/notify.py:148",
+        "backend/notify.py:158"
+      ]
+    }
+  ],
+  "order_note": "In the code, sign-off happens before the SMS goes out (Approve & send). Order doesn't change the total.",
+  "reference_timeline_26aug2026": {
+    "status": "ASSUMPTION",
+    "note": "Reported times, not from this repo. Use for comparison only.",
+    "events": [
+      {
+        "t_min": 0,
+        "what": "Ice-rock collapse, seismic signal recorded (08:37 NPT)"
+      },
+      {
+        "t_min": 8,
+        "what": "Debris flow reaches the border at Rasuwagadhi (about 08:45)"
+      },
+      {
+        "t_min": 13,
+        "what": "Syabrubesi gauge stops transmitting (08:50)"
+      },
+      {
+        "t_min": 38,
+        "what": "Government SMS alerts sent to Rasuwa, Nuwakot, Dhading, Chitwan (09:15-09:16)"
+      },
+      {
+        "t_min": 43,
+        "what": "Betrawati gauge stops transmitting (09:20)"
+      }
+    ],
+    "sources": [
+      "https://kathmandupost.com/national/2026/09/02/nepal-sent-its-disaster-alert-38-minutes-after-the-glacier-collapse-it-wasn-t-enough",
+      "https://globalnation.inquirer.net/336186/how-the-nepal-flood-unfolded-over-10-hours",
+      "https://kathmandupost.com/national/2026/08/28/what-triggered-the-rasuwa-flood-scientists-piece-together-a-complex-chain-of-events"
+    ]
+  },
+  "options": [
+    {
+      "id": "opt2_regional_network",
+      "label": "Direct feed from a Nepal regional network or on-site geophones",
+      "status": "ASSUMPTION",
+      "overrides": {
+        "seismic_detection": {
+          "min": 0.2,
+          "typical": 0.5,
+          "max": 2
+        },
+        "catalogue_publication": {
+          "min": 0.5,
+          "typical": 2,
+          "max": 5
+        }
+      },
+      "tradeoff": "Removes the catalogue wait, but needs a data agreement or hardware, upkeep, and filtering for rockfall and traffic false triggers."
+    },
+    {
+      "id": "opt3_crew_advisory",
+      "label": "Pre-authorized crew-only advisory",
+      "status": "ASSUMPTION",
+      "overrides": {
+        "engineer_signoff": {
+          "min": 0,
+          "typical": 0,
+          "max": 0
+        }
+      },
+      "tradeoff": "Plant crews get an advisory with no click needed; more false advisories reach crews, and public alerts still need full sign-off."
+    }
+  ],
+  "built": [
+    {
+      "id": "opt1_fast_seismic_poll",
+      "label": "Seismic-only check every minute",
+      "built_in": "frontend/mockup/src/seismic.js",
+      "date": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "note": "Config for the browser seismic feed (frontend/mockup/src/seismic.js). Embedded by build.py. Quakes are shown beside the ML scores; they never change a flood or landslide score.",
+  "sources": [
+    {
+      "id": "usgs",
+      "label": "USGS",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "params": "format=geojson&orderby=time",
+      "status": "VERIFIED",
+      "why": "FDSN event API. Answers with Access-Control-Allow-Origin: * (checked 18 Dec 2026), so the page can call it directly with no backend or key."
+    },
+    {
+      "id": "emsc",
+      "label": "EMSC",
+      "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
+      "params": "format=json&orderby=time",
+      "status": "VERIFIED",
+      "why": "FDSN event API of the European-Mediterranean Seismological Centre. Also CORS-open (checked 18 Dec 2026). It carries smaller Himalayan events, many contributed by India's NCS (author code NDI)."
+    }
+  ],
+  "bbox": {
+    "minlat": 26.0, "maxlat": 31.5, "minlon": 79.5, "maxlon": 89.0,
+    "status": "DEFINITION",
+    "why": "Nepal plus the Tibet and India border belts upstream of the monitored rivers."
+  },
+  "poll_seconds": {
+    "value": 60,
+    "status": "DEFINITION",
+    "why": "Our design choice: one small request per source per minute."
+  },
+  "window_days": {"value": 7, "status": "DEFINITION", "why": "How far back the map shows quakes."},
+  "min_magnitude": {
+    "value": 2.5,
+    "status": "ASSUMPTION",
+    "why": "Display cut-off we chose. Neither catalogue is complete at this size; USGS's global completeness level is M4.5."
+  },
+  "watch_radius_km": {
+    "value": 100,
+    "status": "ASSUMPTION",
+    "why": "Operator setting, not a damage model: plants within this straight-line distance of a quake are flagged for a manual check. Tune it before relying on it."
+  },
+  "dedupe": {
+    "seconds": 60, "km": 50,
+    "status": "ASSUMPTION",
+    "why": "Two catalogue entries closer than this in time and space are treated as one quake."
+  },
+  "request_timeout_seconds": {"value": 15, "status": "DEFINITION", "why": "A source that doesn't answer in time is marked offline for that poll."},
+  "historical_checks": [
+    {
+      "id": "gorkha_2015",
+      "label": "Gorkha earthquake, 25 Apr 2015",
+      "start": "2015-04-25T06:00:00Z", "end": "2015-04-27T06:00:00Z", "min_magnitude": 4.5,
+      "why": "Replays a real catalogue window through the same code path, so the feed can be demonstrated when recent quakes are small."
+    }
+  ]
+}

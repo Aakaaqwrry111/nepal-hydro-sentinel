@@ -1,0 +1,139 @@
+{
+ "sinuosity": 1.3,
+ "speeds_kmh": [
+  20,
+  40,
+  60,
+  100
+ ],
+ "chains": [
+  {
+   "id": "rasuwa",
+   "label": "Bhotekoshi-Trishuli (Rasuwa scenario)",
+   "source_arrival_min": 8,
+   "source_arrival_status": "ASSUMPTION (reported): 26 Aug 2026 debris flow reached Rasuwagadhi about 8 min after the 08:37 collapse.",
+   "plants": [
+    {
+     "plant_id": "rasuwagadhi",
+     "name": "Rasuwagadhi",
+     "capacity_mw": 111,
+     "coord_confidence": "medium",
+     "coord_point": "license_center",
+     "segment_straight_km": null,
+     "cum_straight_km": 0.0,
+     "cum_river_km": 0.0,
+     "arrival_min": {
+      "20": 8.0,
+      "40": 8.0,
+      "60": 8.0,
+      "100": 8.0
+     }
+    },
+    {
+     "plant_id": "upper_trishuli_3a",
+     "name": "Upper Trishuli 3A",
+     "capacity_mw": 60,
+     "coord_confidence": "medium",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": 28.82,
+     "cum_straight_km": 28.82,
+     "cum_river_km": 37.46,
+     "arrival_min": {
+      "20": 120.4,
+      "40": 64.2,
+      "60": 45.5,
+      "100": 30.5
+     }
+    },
+    {
+     "plant_id": "trishuli",
+     "name": "Trishuli",
+     "capacity_mw": 24,
+     "coord_confidence": "medium",
+     "coord_point": "plant",
+     "segment_straight_km": 11.51,
+     "cum_straight_km": 40.33,
+     "cum_river_km": 52.43,
+     "arrival_min": {
+      "20": 165.3,
+      "40": 86.6,
+      "60": 60.4,
+      "100": 39.5
+     }
+    },
+    {
+     "plant_id": "devighat",
+     "name": "Devighat",
+     "capacity_mw": 15,
+     "coord_confidence": "medium",
+     "coord_point": "plant",
+     "segment_straight_km": 7.2,
+     "cum_straight_km": 47.53,
+     "cum_river_km": 61.78,
+     "arrival_min": {
+      "20": 193.4,
+      "40": 100.7,
+      "60": 69.8,
+      "100": 45.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marsyangdi",
+   "label": "Marsyangdi",
+   "source_arrival_min": 0,
+   "source_arrival_status": "ASSUMPTION: worst case, the event happens at the source plant (no reference event exists for this chain).",
+   "plants": [
+    {
+     "plant_id": "upper_marsyangdi_a",
+     "name": "Upper Marsyangdi A",
+     "capacity_mw": 50,
+     "coord_confidence": "medium",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": null,
+     "cum_straight_km": 0.0,
+     "cum_river_km": 0.0,
+     "arrival_min": {
+      "20": 0.0,
+      "40": 0.0,
+      "60": 0.0,
+      "100": 0.0
+     }
+    },
+    {
+     "plant_id": "middle_marsyangdi",
+     "name": "Middle Marsyangdi",
+     "capacity_mw": 70,
+     "coord_confidence": "high",
+     "coord_point": "dam",
+     "segment_straight_km": 13.37,
+     "cum_straight_km": 13.37,
+     "cum_river_km": 17.38,
+     "arrival_min": {
+      "20": 52.1,
+      "40": 26.1,
+      "60": 17.4,
+      "100": 10.4
+     }
+    },
+    {
+     "plant_id": "marsyangdi",
+     "name": "Marsyangdi",
+     "capacity_mw": 69,
+     "coord_confidence": "low",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": 31.88,
+     "cum_straight_km": 45.25,
+     "cum_river_km": 58.82,
+     "arrival_min": {
+      "20": 176.5,
+      "40": 88.2,
+      "60": 58.8,
+      "100": 35.3
+     }
+    }
+   ]
+  }
+ ]
+}

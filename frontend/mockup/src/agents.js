@@ -43,7 +43,7 @@ function agStatus(id,st,line){ const c=$("#ag_"+id); c.dataset.st=st; if(line!=n
 // log
 const alog=$("#alog");
 function log(agent,text,kind=""){
-  const li=h("li",{class:kind},h("span",{class:"ts",text:clock()}),h("span",{class:"who "+agent,text:agent==="sys"?"System":AGENTS.find(a=>a.id===agent).name}),h("span",{class:"tx"},rich(text)));
+  const li=h("li",{class:kind},h("span",{class:"ts",text:clock()}),h("span",{class:"who "+agent,text:agent==="sys"?"System":agent==="quake"?"Seismic":AGENTS.find(a=>a.id===agent).name}),h("span",{class:"tx"},rich(text)));
   alog.prepend(li); while(alog.children.length>150) alog.lastChild.remove();
 }
 function agentNote(t){ log("sys",t,"warn"); }

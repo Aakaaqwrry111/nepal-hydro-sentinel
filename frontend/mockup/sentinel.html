@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nepal Hydro Sentinel</title>
+<title>Sentinel · Nepal hydro early warning</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230c0e14%22/%3E%3Csvg%20x%3D%224%22%20y%3D%2214%22%20width%3D%2256%22%20height%3D%2236%22%20viewBox%3D%22210%20740%201510%20450%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2295%22%3E%3Cpath%20d%3D%22M250%201100H398L563%20845L662%201000L801%20785L940%201005%22%20stroke%3D%22%23f1f3f7%22/%3E%3Cpath%20d%3D%22M940%201005C995%201090%201025%201145%201075%201145C1150%201145%201195%20935%201300%20935C1380%20935%201420%201015%201482%201015C1560%201015%201612%20905%201640%20850%22%20stroke%3D%22%2338bdf8%22/%3E%3C/g%3E%3Ccircle%20cx%3D%221645%22%20cy%3D%22838%22%20r%3D%22105%22%20fill%3D%22%23ef4444%22/%3E%3C/svg%3E%3C/svg%3E">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -848,7 +848,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 :root{
   --bg:#060a13; --surface:#0c1320; --surface-alt:#111a2b; --border:#1c2638; --border-strong:#2a3750;
   --ink:#e6edf7; --ink-dim:#a6b2c5; --ink-faint:#6e7c93;
-  --gold:#d4a85a; --gold-soft:rgba(212,168,90,.14); --gold-ink:#ebcb8f;
+  --gold:#38bdf8; --gold-soft:rgba(56,189,248,.14); --gold-ink:#7dd3fc;
   --LOW-bg:rgba(22,163,74,.18); --MODERATE-bg:rgba(234,179,8,.18); --HIGH-bg:rgba(249,115,22,.2); --CRITICAL-bg:rgba(220,38,38,.22);
   --LOW-ink:#86efac; --MODERATE-ink:#fde047; --HIGH-ink:#fdba74; --CRITICAL-ink:#fca5a5;
   --glass:rgba(9,14,25,.78);
@@ -860,14 +860,14 @@ header{background:rgba(6,10,19,.92);border-bottom:1px solid var(--border);backdr
 .logo{background:linear-gradient(135deg,#1a2540,#0b1020);border:1px solid #2a3750}
 .btn{background:var(--surface-alt);border-color:var(--border-strong);color:var(--ink)}
 .btn:hover{background:#18233a}
-.btn.primary{background:var(--gold);border-color:var(--gold);color:#140f05}
-.btn.primary:hover{background:#e0b86c}
-.btn.gold{color:#140f05}
-.btn.gold:hover{background:#e0b86c}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#03131d}
+.btn.primary:hover{background:#7dd3fc}
+.btn.gold{color:#03131d}
+.btn.gold:hover{background:#7dd3fc}
 .chip{background:var(--surface-alt);border-color:var(--border-strong)}
-.chip.gold{background:var(--gold-soft);border-color:rgba(212,168,90,.45)}
-.chip .dot{box-shadow:0 0 0 0 rgba(212,168,90,.7);animation:beacon 2.4s infinite}
-@keyframes beacon{0%{box-shadow:0 0 0 0 rgba(212,168,90,.6)}70%{box-shadow:0 0 0 7px rgba(212,168,90,0)}100%{box-shadow:0 0 0 0 rgba(212,168,90,0)}}
+.chip.gold{background:var(--gold-soft);border-color:rgba(56,189,248,.45)}
+.chip .dot{box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:beacon 2.4s infinite}
+@keyframes beacon{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6)}70%{box-shadow:0 0 0 7px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
 .stat{font-size:12px;color:var(--ink-dim);border:1px solid var(--border-strong);border-radius:999px;padding:4px 11px;white-space:nowrap;font-family:var(--mono)}
 .stat b{color:var(--ink);font-size:13px}
 .stat.hot{border-color:rgba(249,115,22,.55);background:rgba(249,115,22,.1)}
@@ -877,7 +877,7 @@ header{background:rgba(6,10,19,.92);border-bottom:1px solid var(--border);backdr
 .mapwrap,#map,.leaflet-container{background:#030712}
 .card,.seg{background:var(--glass);border-color:rgba(255,255,255,.08);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
 .seg button{color:var(--ink-dim)}
-.seg button[aria-pressed="true"]{background:var(--gold);color:#140f05}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#03131d}
 .basemap .seg button{padding:5px 11px;font-size:12px}
 .rank li button:hover{background:rgba(255,255,255,.06)}
 .leaflet-tooltip.tt{background:var(--glass);border-color:rgba(255,255,255,.1);color:var(--ink);backdrop-filter:blur(10px)}
@@ -896,11 +896,11 @@ header{background:rgba(6,10,19,.92);border-bottom:1px solid var(--border);backdr
 .bar i{background:#fff}
 .bar i.base{background:#0c1320;border-color:#fff}
 .tabs button{background:var(--surface-alt);border-color:var(--border-strong)}
-.tabs button[aria-pressed="true"]{background:var(--gold);color:#140f05;border-color:var(--gold)}
+.tabs button[aria-pressed="true"]{background:var(--gold);color:#03131d;border-color:var(--gold)}
 .tag{background:var(--surface-alt)}
 .tag.warn{background:rgba(234,179,8,.12);border-color:rgba(234,179,8,.4);color:#fde68a}
 .callout{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.35);color:#fde68a}
-.sim{background:rgba(212,168,90,.06);border-color:rgba(212,168,90,.3)}
+.sim{background:rgba(56,189,248,.06);border-color:rgba(56,189,248,.3)}
 .presets button{background:var(--surface-alt);border-color:var(--border-strong);color:var(--ink)}
 .act{background:var(--surface-alt)}
 
@@ -911,7 +911,7 @@ header{background:rgba(6,10,19,.92);border-bottom:1px solid var(--border);backdr
 .stabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
 .badge{background:var(--CRITICAL);color:#fff;border-radius:999px;font-size:10.5px;padding:1px 6px;font-family:var(--mono)}
 .pane{display:flex;flex-direction:column;flex:1;min-height:0}
-.m.u{background:var(--gold);color:#140f05}
+.m.u{background:var(--gold);color:#03131d}
 .chips button{background:var(--surface-alt);border-color:var(--border-strong);color:var(--ink-dim)}
 .compose form{background:var(--surface-alt)}
 .compose input{color:var(--ink)}
@@ -926,7 +926,7 @@ header{background:rgba(6,10,19,.92);border-bottom:1px solid var(--border);backdr
 .agt{display:flex;align-items:center;gap:7px;color:var(--gold-ink)}
 .agt b{color:var(--ink);font-size:13px}
 .st{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#334155}
-.ag[data-st="run"]{border-color:rgba(212,168,90,.7);box-shadow:0 0 0 3px rgba(212,168,90,.12)}
+.ag[data-st="run"]{border-color:rgba(56,189,248,.7);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
 .ag[data-st="run"] .st{background:var(--gold);animation:beacon 1s infinite}
 .ag[data-st="done"] .st{background:var(--LOW)}
 .agr{font-size:11px;color:var(--ink-faint);margin-top:2px;line-height:1.3}
@@ -963,7 +963,7 @@ header{background:rgba(6,10,19,.92);border-bottom:1px solid var(--border);backdr
 .alog li.down .tx{color:#bbf7d0}
 .alog li.ok .tx{color:var(--LOW-ink)}
 .alog li.warn .tx{color:#fde68a}
-.alog button.pl,.body button.pl{color:var(--gold-ink);font-weight:700;background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(212,168,90,.4);text-underline-offset:2px}
+.alog button.pl,.body button.pl{color:var(--gold-ink);font-weight:700;background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(56,189,248,.4);text-underline-offset:2px}
 @media (max-width:900px){.basemap{bottom:22px!important}.basemap .seg button{padding:4px 7px;font-size:11px}}
 
 /* data mode toggle */
@@ -983,8 +983,8 @@ pre.code{background:#030712;border:1px solid var(--border-strong);border-radius:
 .tlbar{left:14px;right:60px;bottom:28px;padding:10px 14px 6px;z-index:950;transition:left .28s cubic-bezier(.2,.8,.2,1)}
 .drawer.open ~ .tlbar{left:484px}
 .tlhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.tlplay{width:34px;height:34px;border-radius:50%;border:0;background:var(--gold);color:#140f05;font-size:13px;font-weight:700;flex:none}
-.tlplay:hover{background:#e0b86c}
+.tlplay{width:34px;height:34px;border-radius:50%;border:0;background:var(--gold);color:#03131d;font-size:13px;font-weight:700;flex:none}
+.tlplay:hover{background:#7dd3fc}
 .tltitle{display:flex;flex-direction:column;line-height:1.2;margin-right:auto}
 .tltitle b{font-size:13px}
 .tltitle span{font-family:var(--mono);font-size:12px;color:var(--gold-ink)}
@@ -999,7 +999,7 @@ pre.code{background:#030712;border:1px solid var(--border-strong);border-radius:
 .tlaxis span{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);white-space:nowrap}
 body[data-mode="timeline"] .rank{bottom:150px!important}
 body[data-mode="timeline"] .basemap{bottom:150px!important}
-.tlevent{left:50%;top:14px;transform:translateX(-50%);width:min(440px,calc(100% - 340px));padding:12px 36px 12px 14px;z-index:960;border-color:rgba(212,168,90,.45)!important}
+.tlevent{left:50%;top:14px;transform:translateX(-50%);width:min(440px,calc(100% - 340px));padding:12px 36px 12px 14px;z-index:960;border-color:rgba(56,189,248,.45)!important}
 .tlevent.ev{border-color:rgba(239,68,68,.6)!important;box-shadow:0 0 0 3px rgba(239,68,68,.15),var(--shadow)}
 .tlevent .x{position:absolute;right:8px;top:8px;width:24px;height:24px;font-size:14px}
 .tlevent b{font-size:14px}
@@ -1047,7 +1047,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   .basemap{top:auto!important;bottom:14px!important}
   .search input{width:180px}
 }
-@media (max-width:520px){header .brand>span{display:none}}
+@media (max-width:520px){header .brand .wm{display:none}}
 .guide .sw{display:inline-block;width:10px;height:10px;border-radius:50%}
 
 /* ---------- SMS dispatch ---------- */
@@ -1066,13 +1066,114 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .qok.sent{color:#86efac;font-weight:600}
 .qok.bad{color:#fca5a5;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .qok.bad .btn{padding:2px 8px;font-size:11px}
+
+/* ---------- brand ---------- */
+.lgm{display:block;flex:none}
+.brand{gap:10px}
+.brand .lgm{width:46px;height:14px;overflow:visible}
+.brand .wm{font-weight:600;letter-spacing:.28em;font-size:15px;color:#f1f3f7}
+.brand small{margin-left:4px;padding-left:10px;border-left:1px solid var(--border-strong)}
+.tabm{width:22px;height:7px;margin-right:2px;opacity:.9}
+.mbrand{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.mbrand .lgm{width:34px;height:10px;overflow:visible}
+.mbrand .wm{font-size:10.5px;letter-spacing:.3em;color:var(--ink-faint);font-weight:600}
+.guide .glogo{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 16px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+.guide .glogo .lgm{width:190px;height:57px;overflow:visible}
+.guide .glogo .wm{letter-spacing:.42em;font-size:19px;color:#f1f3f7;padding-left:.42em}
+#splash{position:fixed;inset:0;z-index:5000;background:#0c0e14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .lgm{width:min(300px,60vw);height:auto;aspect-ratio:1510/450;overflow:visible}
+#splash .lgm use{stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 1s ease-out forwards}
+#splash .wm{letter-spacing:.45em;padding-left:.45em;font-size:clamp(18px,4vw,26px);color:#f1f3f7;opacity:0;animation:fadein .5s .35s forwards}
+#splash .tg{font-size:12px;color:var(--ink-faint);opacity:0;animation:fadein .5s .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash .lgm use{animation:none;stroke-dashoffset:0}#splash .wm,#splash .tg{animation:none;opacity:1}}
+.m.a{position:relative;padding-left:30px}
+.m.a::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;border:1px solid var(--border-strong);background:#0c0e14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='190 600 1550 750'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='90'%3E%3Cpath d='M250 1100H398L563 845L662 1000L801 785L940 1005' stroke='%23f1f3f7'/%3E%3Cpath d='M940 1005C995 1090 1025 1145 1075 1145C1150 1145 1195 935 1300 935C1380 935 1420 1015 1482 1015C1560 1015 1612 905 1640 850' stroke='%2338bdf8'/%3E%3C/g%3E%3Ccircle cx='1645' cy='838' r='100' fill='%23ef4444'/%3E%3C/svg%3E") center/80% no-repeat}
+@media (max-width:900px){.brand .lgm{width:40px;height:12px}}
+
+/* ---------- plant photo card ---------- */
+.pimg{position:relative;width:100%;height:148px;border-radius:12px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:var(--shadow);background:#070b14;flex:none}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.pimg:hover img{transform:scale(1.04)}
+.pimg-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,10,19,.92) 0%,rgba(6,10,19,.4) 45%,rgba(6,10,19,.1) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:9px 12px;pointer-events:none}
+.pimg .ptag{align-self:flex-start;background:rgba(12,19,32,.82);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:auto}
+.pimg .pcap{font-size:11.5px;color:#f1f3f7;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+/* 2x2 grid for welcome guide */
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
+.gstep{display:flex;flex-direction:column;gap:8px;padding:14px 15px;border:1px solid #2a3a54;border-radius:12px;background:#182234;box-shadow:0 4px 20px rgba(0,0,0,.35);transition:background .2s,border-color .2s}
+.gstep:hover{background:#1d2a40;border-color:#3b5275}
+.gstep .btn{align-self:flex-start;margin-top:auto;padding:5px 12px;font-size:12px;background:#24324a;border-color:#3b5275}
+.gstep .btn:hover{background:#2c3e5c}
+.gstep .gh{display:flex;align-items:center;gap:10px}
+.gstep .gn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;font-weight:700;font-size:12px}
+.gstep b{font-size:14px;color:#f1f3f7}
+.gstep p{margin:0;font-size:12.5px;color:var(--ink-dim);line-height:1.45;flex:1}
+.gstep .btn{align-self:flex-start;margin-top:auto;padding:5px 12px;font-size:12px}
+@media (max-width:640px){.ggrid{grid-template-columns:1fr}}
+
+/* lighter elevated card surfaces */
+.rc, .plain, .conds div, .qc, .smsbar{background:#131c2c!important;border-color:#223046!important}
+.qc:hover{background:#162134!important}
+
+/* warning-time budget panel */
+.wb h2{margin:0;font-size:20px}
+.wb h3{margin:18px 0 8px;font-size:14px;color:#f1f3f7}
+.wbb{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.wbb.ok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
+.wbb.asm{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.45)}
+.wbb.def{background:#24324a;color:#cbd5e1;border:1px solid #3b5275}
+.wbnote{margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.07);border-radius:10px;font-size:12.5px;color:var(--ink-dim)}
+.wbnote .wbb{margin-left:0}
+.wbbar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid #2a3a54;background:#131c2c}
+.wbseg{display:flex;align-items:center;padding:0 6px;font-size:11px;white-space:nowrap;overflow:hidden;border-right:1px solid #0c0e14;color:#0c0e14;font-weight:600}
+.wbseg.ok{background:#4ade80}
+.wbseg.asm{background:repeating-linear-gradient(135deg,#fbbf24 0 8px,#f59e0b 8px 16px)}
+.wbaxis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-dim);margin:4px 2px 8px}
+.wbrows{display:grid;gap:6px}
+.wbrow{display:grid;grid-template-columns:200px 120px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid #223046;border-radius:8px;background:#131c2c;font-size:12px}
+.wbl b{color:#f1f3f7}
+.wbv{font-variant-numeric:tabular-nums;color:#e2e8f0}
+.wbw{color:var(--ink-dim);font-size:11.5px}
+.wbkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}
+.wbkpi div{padding:10px 12px;border:1px solid #2a3a54;border-radius:10px;background:#182234;display:flex;flex-direction:column;gap:3px}
+.wbkpi small{color:var(--ink-dim);font-size:11px}
+.wbkpi b{font-size:16px;color:#f1f3f7}
+.wbt{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;margin-top:6px}
+.wbt th{text-align:left;font-weight:600;color:var(--ink-dim);padding:6px 8px;border-bottom:1px solid #2a3a54}
+.wbt td{padding:7px 8px;border-bottom:1px solid #1c2638;vertical-align:top}
+.wbt td small{color:var(--ink-dim);font-size:10.5px}
+.wbc div{font-weight:600;font-variant-numeric:tabular-nums}
+.wbc.g{background:rgba(34,197,94,.10)} .wbc.a{background:rgba(245,158,11,.10)} .wbc.r{background:rgba(239,68,68,.10)}
+.wbref{display:grid;gap:4px;font-size:12px;padding:10px 12px;border:1px solid #223046;border-radius:10px;background:#131c2c}
+.wbref .wbb{justify-self:start;margin:0 0 4px}
+.wbref b{display:inline-block;min-width:64px;color:#7dd3fc;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.wbrow{grid-template-columns:1fr}.wbkpi{grid-template-columns:1fr}}
+
+/* seismic feed (seismic.js) */
+.alog .who.quake{color:#fca5a5}
+.chip.quake{cursor:pointer;font:inherit;font-size:12px}
+.chip.quake .dot{background:var(--ink-faint)}
+.chip.quake[data-st="ok"] .dot{background:#22c55e}
+.chip.quake[data-st="near"]{border-color:#ef4444;color:#fecaca}.chip.quake[data-st="near"] .dot{background:#ef4444}
+.chip.quake[data-st="off"] .dot{background:#f59e0b}
+.chip.quake[data-st="hist"] .dot{background:#a78bfa}
+.sqsrc{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.sqsrc>div{display:flex;gap:6px;align-items:center}
+.sqbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.sqbtns .btn.on{border-color:var(--gold-ink,#f5c451);color:var(--gold-ink,#f5c451)}
+.sqt td.sqnear{color:#fca5a5;font-weight:600}
 </style></head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lgMark" viewBox="210 740 1510 450"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"><path d="M250 1100H398L563 845L662 1000L801 785L940 1005" stroke="#f1f3f7"/><path d="M940 1005C995 1090 1025 1145 1075 1145C1150 1145 1195 935 1300 935C1380 935 1420 1015 1482 1015C1560 1015 1612 905 1640 850" stroke="#38bdf8"/></g><circle cx="1645" cy="838" r="57" fill="#ef4444"/></symbol></defs></svg>
+<div id="splash" aria-hidden="true"><svg class="lgm" viewBox="0 0 1510 450"><use href="#lgMark"/></svg><div class="wm">SENTINEL</div><div class="tg">Hydropower early warning for Nepal</div></div>
 <div class="app">
   <header>
-    <div class="brand">
-      <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6c987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 7l4 7 3-5 5 11z"/><path d="M3 20h18"/></svg></div>
-      <span>Nepal Hydro Sentinel <small class="hide-s">early warning</small></span>
+    <div class="brand" title="Sentinel: hydropower early warning for Nepal">
+      <svg class="lgm" viewBox="0 0 1510 450" aria-hidden="true"><use href="#lgMark"/></svg>
+      <span class="wm">SENTINEL</span><small class="hide-s">Nepal hydro early warning</small>
     </div>
     <div class="seg modeseg" role="group" aria-label="Data mode">
       <button type="button" data-mode="replay" aria-pressed="true" title="27 Sep 2024 floods, works offline">Replay</button>
@@ -1132,7 +1233,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     <section class="chat" aria-label="Agents and chat">
       <div class="stabs" role="tablist">
         <button type="button" role="tab" data-tab="agents" aria-selected="true">Agents <span class="badge" id="qBadge" hidden></span></button>
-        <button type="button" role="tab" data-tab="ask" aria-selected="false">Ask Sentinel</button>
+        <button type="button" role="tab" data-tab="ask" aria-selected="false"><svg class="lgm tabm" viewBox="0 0 1510 450" aria-hidden="true"><use href="#lgMark"/></svg>Ask Sentinel</button>
       </div>
       <div class="pane" id="pAgents">
         <div class="ahead">
@@ -1559,7 +1660,7 @@ function agStatus(id,st,line){ const c=$("#ag_"+id); c.dataset.st=st; if(line!=n
 // log
 const alog=$("#alog");
 function log(agent,text,kind=""){
-  const li=h("li",{class:kind},h("span",{class:"ts",text:clock()}),h("span",{class:"who "+agent,text:agent==="sys"?"System":AGENTS.find(a=>a.id===agent).name}),h("span",{class:"tx"},rich(text)));
+  const li=h("li",{class:kind},h("span",{class:"ts",text:clock()}),h("span",{class:"who "+agent,text:agent==="sys"?"System":agent==="quake"?"Seismic":AGENTS.find(a=>a.id===agent).name}),h("span",{class:"tx"},rich(text)));
   alog.prepend(li); while(alog.children.length>150) alog.lastChild.remove();
 }
 function agentNote(t){ log("sys",t,"warn"); }
@@ -1823,7 +1924,7 @@ function liveHelp(msg, offline){
     :h("p",{class:"small",text:"The backend is running but couldn't fetch live weather (Open-Meteo or GloFAS). Check the internet connection, then try again."}),
     h("p",{class:"small",style:"margin-top:10px",text:"The replay keeps working with no backend and no internet."})));
 }
-async function setMode(m){
+async function setMode(m, silent=false){
   if(m==="timeline"){ liveReq++; if(state.mode==="timeline") return; clearInterval(liveTimer); liveTimer=null; tlEnter(); return; }
   if(state.mode==="timeline"){ liveReq++; tlExit(); if(m==="replay") return; }
   if(m==="replay"){
@@ -1847,7 +1948,7 @@ async function setMode(m){
     clearInterval(liveTimer); liveTimer=setInterval(()=>refreshLive(false),LIVE_EVERY_MS);
   } catch(e){
     log("sys","Live mode unavailable: "+e.message+" Staying on the replay.","warn");
-    liveHelp(e.message, e.offline);
+    if(!silent) liveHelp(e.message, e.offline);
   } finally { liveBusy=false; btn.textContent="Live"; }
 }
 async function refreshLive(force){
@@ -1866,7 +1967,9 @@ async function refreshLive(force){
 document.querySelectorAll(".modeseg button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 $("#refreshBtn").addEventListener("click",()=>refreshLive(true));
 modeChip();
-if(new URLSearchParams(location.search).get("mode")==="live") setTimeout(()=>setMode("live"),300);
+const qMode = new URLSearchParams(location.search).get("mode");
+const defaultMode = qMode || (location.protocol.startsWith("http") ? "live" : "replay");
+if(defaultMode === "live") setTimeout(()=>setMode("live", true), 200);
 
 /* ---------- timeline: hour-by-hour, out-of-sample playback of a real event ----------
    Data: frontend/mockup/timeline.json from ml/export_timeline.py. Scores come from leave-one-year-out
@@ -1914,7 +2017,7 @@ function tlBuildBar(){
     sv("path",{d:`M0,${H} `+mx.map((v,i)=>`L${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")+` L${W},${H} Z`,fill:"url(#tlg)"}),
     sv("line",{x1:0,x2:W,y1:Y(.5),y2:Y(.5),stroke:"rgba(249,115,22,.6)","stroke-dasharray":"4 4","stroke-width":1,"vector-effect":"non-scaling-stroke"}));
   MOMENTS.forEach(m=>svg.append(sv("line",{x1:X(m.i),x2:X(m.i),y1:0,y2:H,stroke:"#ef4444","stroke-width":2,"vector-effect":"non-scaling-stroke"})));
-  svg.append(sv("line",{id:"tlCursor",x1:0,x2:0,y1:0,y2:H,stroke:"#ebcb8f","stroke-width":2,"vector-effect":"non-scaling-stroke"}));
+  svg.append(sv("line",{id:"tlCursor",x1:0,x2:0,y1:0,y2:H,stroke:"#7dd3fc","stroke-width":2,"vector-effect":"non-scaling-stroke"}));
   const ax=$("#tlAxis"); ax.replaceChildren();
   for(let i=0;i<TLD.n;i++) if(tlHourNpt(i)===0 && tlT(i).getUTCDate()%2===0) ax.append(h("span",{style:`left:${i/(TLD.n-1)*100}%`,text:tlDay(i)}));
   const mk=$("#tlMarks"); mk.replaceChildren();
@@ -2063,7 +2166,7 @@ function tlChart(id){
   const line=(k,c)=>sv("polyline",{points:TLD.plants[id][k].map((v,i)=>`${X(i).toFixed(1)},${Y(v??0).toFixed(1)}`).join(" "),fill:"none",stroke:c,"stroke-width":1.5});
   svg.append(line("f","#60a5fa"),line("l","#c084fc"));
   MOMENTS.forEach(m=>svg.append(sv("line",{x1:X(m.i),x2:X(m.i),y1:T,y2:H-B,stroke:"#ef4444","stroke-dasharray":"2 2"})));
-  svg.append(sv("line",{x1:X(TLS.i),x2:X(TLS.i),y1:T,y2:H-B,stroke:"#ebcb8f","stroke-width":1.5}));
+  svg.append(sv("line",{x1:X(TLS.i),x2:X(TLS.i),y1:T,y2:H-B,stroke:"#7dd3fc","stroke-width":1.5}));
   svg.append(sv("text",{x:2,y:Y(1)+8},"100%"),sv("text",{x:2,y:Y(.5)+3},"50%"),sv("text",{x:2,y:Y(0)},"0%"));
   for(let i=0;i<n;i++) if(tlHourNpt(i)===0 && tlT(i).getUTCDate()%4===0) svg.append(sv("text",{x:X(i),y:H-5,"text-anchor":"middle"},tlDay(i)));
   return h("div",{},svg,h("div",{class:"small",style:"display:flex;gap:12px;margin-top:2px;flex-wrap:wrap"},
@@ -2216,6 +2319,52 @@ async function ask(t){ t=t.trim(); if(!t||busy) return; busy=true; addUser(t); t
 $("#form").addEventListener("submit",e=>{ e.preventDefault(); const i=$("#q"); const v=i.value; i.value=""; ask(v); });
 addBot({text:["Hi. I'm replaying **27 Sep 2024**, when floods damaged 22 hydropower plants across Nepal. Ask me anything about the 15 plants on the map."],chips:SUGGEST});
 
+/* plant photo / satellite imagery card */
+const PHOTOS = {
+  upper_tamakoshi: { u: "https://upload.wikimedia.org/wikipedia/commons/e/eb/%E0%A4%AE%E0%A4%BE%E0%A4%A5%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%8B_%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A5%8B%E0%A4%B6%E0%A5%80_%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2.png", c: "Upper Tamakoshi headworks & desander basin, Dolakha" },
+  kaligandaki_a: { u: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Kaligandaki_Hydro.jpg", c: "Kaligandaki A diversion dam & intake at Mirmi, Syangja" },
+  kulekhani_i: { u: "https://upload.wikimedia.org/wikipedia/commons/f/fa/%E0%A4%95%E0%A5%81%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%BE%E0%A4%A8%E0%A5%80_The_Kulekhani_Dam.jpg", c: "Kulekhani rockfill dam & Indra Sarowar reservoir, Makwanpur" },
+  middle_marsyangdi: { u: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Middle_Marshyandi_Hydro_Electricity_Dam_Udipur.jpg", c: "Middle Marsyangdi dam at Udipur, Lamjung" },
+  trishuli: { u: "https://upload.wikimedia.org/wikipedia/commons/7/71/Trishuli%2Bhydropower.jpg", c: "Trishuli barrage & intake gates, Nuwakot" },
+  devighat: { u: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Devghat_bridge.jpg", c: "Devighat tailrace & Trishuli river confluence, Nuwakot" },
+  chilime: { u: "https://upload.wikimedia.org/wikipedia/commons/9/97/Chilime_Dam.JPG", c: "Chilime headworks & intake weir, Rasuwa" }
+};
+
+function plantTile(lat, lon, z = 15) {
+  const x = Math.floor((lon + 180) / 360 * Math.pow(2, z));
+  const latRad = lat * Math.PI / 180;
+  const y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * Math.pow(2, z));
+  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+}
+
+function plantPhotoBanner(id) {
+  const dbody = drawer.querySelector(".dbody"); if (!dbody) return;
+  let box = $("#dPhoto");
+  if (!box) { box = h("div", { class: "pimg", id: "dPhoto" }); dbody.prepend(box); }
+  const p = PL[id]; if (!p) return;
+  const item = PHOTOS[id];
+  const src = item ? item.u : plantTile(p.lat, p.lon, 15);
+  const cap = item ? item.c : `${p.name} dam & gorge aerial view (${p.lat.toFixed(3)}°N, ${p.lon.toFixed(3)}°E)`;
+  const tag = item ? "Site photo" : "Satellite reconnaissance";
+  const img = h("img", { src, alt: cap, loading: "lazy" });
+  img.onerror = () => {
+    // If external wiki photo fails or user is offline, fall back to high-res aerial satellite tile
+    if (img.src !== plantTile(p.lat, p.lon, 15)) {
+      img.src = plantTile(p.lat, p.lon, 15);
+    } else {
+      box.style.display = "none";
+    }
+  };
+  box.style.display = "";
+  box.replaceChildren(
+    img,
+    h("div", { class: "pimg-ov" },
+      h("span", { class: "ptag", text: tag }),
+      h("span", { class: "pcap", text: cap })
+    )
+  );
+}
+
 /* ---------- usability layer: quick start, plain-English status, plant search, shortcuts ---------- */
 const LVWORD = {LOW:"low",MODERATE:"moderate",HIGH:"high",CRITICAL:"critical"};
 const WHEN = {flood_nowcast:"in the next 1 to 6 hours", landslide_72h:"in the next 1 to 3 days"};
@@ -2238,6 +2387,7 @@ function renderBrief(){
 /* plain-English summary at the top of the plant panel */
 function plainSummary(id){
   const dbody=drawer.querySelector(".dbody"); if(!dbody) return;
+  plantPhotoBanner(id);
   let box=$("#dPlain"); if(!box){ box=h("div",{class:"plain",id:"dPlain"}); dbody.prepend(box); }
   const f=score(id,"flood_nowcast"), l=score(id,"landslide_72h");
   const hz=l>f?"landslide_72h":"flood_nowcast", x=Math.max(f,l), lv=lvl(x);
@@ -2268,20 +2418,31 @@ renderScn=function(){ _renderScn(); renderBrief(); };
   inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
 })();
 
+/* brand: the Sentinel mark (defined once as <symbol id="lgMark"> in body.html) */
+function brandMark(cls="lgm"){ const s=sv("svg",{class:cls,viewBox:"0 0 1510 450","aria-hidden":"true"}); s.append(sv("use",{href:"#lgMark"})); return s; }
+const brandStrip=()=>h("div",{class:"mbrand"},brandMark(),h("span",{class:"wm",text:"SENTINEL"}));
+const _modal=modal;
+modal=function(node){ if(!node.classList.contains("guide")) node.prepend(brandStrip()); _modal(node); };
+
 /* quick start guide */
 function openGuide(){
-  const step=(n,title,text,label,fn)=>h("div",{class:"gstep"},h("span",{class:"gn",text:n}),h("div",{},h("b",{text:title}),h("p",{text}),
-    h("button",{class:"btn",type:"button",onclick:()=>{ $("#modalRoot").replaceChildren(); fn(); }},label)));
+  const step=(n,title,text,label,fn)=>h("div",{class:"gstep"},
+    h("div",{class:"gh"},h("span",{class:"gn",text:n}),h("b",{text:title})),
+    h("p",{text}),
+    h("button",{class:"btn",type:"button",onclick:()=>{ $("#modalRoot").replaceChildren(); fn(); }},label));
   const top=ranked("overall")[0];
   modal(h("div",{class:"guide"},
-    h("h2",{text:"Welcome to Nepal Hydro Sentinel"}),
+    h("div",{class:"glogo"},brandMark(),h("div",{class:"wm",text:"SENTINEL"})),
+    h("h2",{text:"Welcome to Sentinel"}),
     h("p",{class:"small",style:"margin-top:4px",text:"It warns 15 hydropower plants about floods (next 1 to 6 hours) and landslides (next 1 to 3 days). Each dot is a plant: colour shows risk, size shows capacity."}),
     h("div",{class:"lgd"},LV.slice().reverse().map(k=>h("span",{},h("i",{class:"sw",style:`background:${COLORS[k]}`}),LVWORD[k]))),
-    step("1","See the riskiest plant","Opens its risk, the reasons behind it and what to do.","Open "+PL[top].name,()=>openPlant(top)),
-    step("2","Try a what-if","Drag the rain or river sliders and watch every score change.","Open the simulator",()=>{ if(state.mode==="timeline") setMode("replay"); openPlant(top); setTimeout(()=>{ const s=$("#s_rain"); if(s) s.closest(".sec").scrollIntoView({behavior:"smooth",block:"start"}); },500); }),
-    step("3","Replay a real disaster","Watch the July 2025 Bhotekoshi flood hour by hour.","Play the 2025 flood",()=>setMode("timeline")),
-    step("4","Ask in plain English","Type questions like \u201cWhich plants are most at risk?\u201d","Open Ask Sentinel",()=>{ setTab("ask"); setTimeout(()=>$("#q").focus(),50); }),
-    h("p",{class:"small",style:"margin:12px 0 0",text:"Shortcuts: / search a plant \u00b7 Esc close \u00b7 ? this guide"})));
+    h("div",{class:"ggrid"},
+      step("1","See the riskiest plant","Opens its risk, the reasons behind it and what to do.","Open "+PL[top].name,()=>openPlant(top)),
+      step("2","Try a what-if","Drag the rain or river sliders and watch every score change.","Open the simulator",()=>{ if(state.mode==="timeline") setMode("replay"); openPlant(top); setTimeout(()=>{ const s=$("#s_rain"); if(s) s.closest(".sec").scrollIntoView({behavior:"smooth",block:"start"}); },500); }),
+      step("3","Replay a real disaster","Watch the July 2025 Bhotekoshi flood hour by hour.","Play the 2025 flood",()=>setMode("timeline")),
+      step("4","Ask in plain English","Type questions like \u201cWhich plants are most at risk?\u201d","Open Ask Sentinel",()=>{ setTab("ask"); setTimeout(()=>$("#q").focus(),50); })
+    )
+  ));
 }
 $("#helpBtn").addEventListener("click",openGuide);
 document.addEventListener("keydown",e=>{
@@ -2300,6 +2461,1365 @@ openPlant=function(id){ _openPlant(id); document.body.classList.toggle("psel",!!
 closeDrawer=function(){ _closeDrawer(); document.body.classList.remove("psel"); };
 
 renderBrief();
-if(!/[?&](mode=live|noguide)/.test(location.search)) setTimeout(openGuide,600);
+/* splash: the logo for a moment while the map loads */
+setTimeout(()=>{ const s=$("#splash"); if(s){ s.classList.add("out"); setTimeout(()=>s.remove(),500); } },900);
+if(!/[?&](mode=live|noguide)/.test(location.search)) setTimeout(openGuide,1300);
+
+/* Warning-time budget panel. All numbers come from data/latency_budget.json, data/downstream_arrivals.json and
+   data/warning_budget_mc.json, embedded by build.py at {"latency":{
+  "version": "1.0",
+  "units": "minutes",
+  "t0": "Onset of the physical event (mass movement or earthquake). 26 Aug 2026: collapse at 08:37 NPT (reported).",
+  "status_legend": {
+    "VERIFIED": "Read from this repo's code; file and line given.",
+    "ASSUMPTION": "Not verifiable from this repo. Value is our estimate; a source is given where one exists. Verify before quoting.",
+    "DEFINITION": "Fixed by how the timeline is defined."
+  },
+  "important": "The seismic feed is built: the page polls USGS and EMSC every 60 s (frontend/mockup/src/seismic.js, data/seismic_feed.json). How fast the catalogues publish is still an ASSUMPTION.",
+  "stages": [
+    {
+      "id": "physical_event",
+      "label": "Physical event",
+      "min": 0,
+      "typical": 0,
+      "max": 0,
+      "status": "DEFINITION",
+      "why": "Defines t = 0: the collapse or quake starts here and the seismic signal is emitted at once."
+    },
+    {
+      "id": "seismic_detection",
+      "label": "Seismic detection",
+      "min": 0.5,
+      "typical": 1,
+      "max": 3,
+      "status": "ASSUMPTION",
+      "why": "Waves must reach and be picked at regional stations. NEMRC recorded the 26 Aug signal (Kathmandu Post, 2 Sep 2026) but its pick time isn't published.",
+      "source": "https://kathmandupost.com/national/2026/09/02/nepal-sent-its-disaster-alert-38-minutes-after-the-glacier-collapse-it-wasn-t-enough"
+    },
+    {
+      "id": "catalogue_publication",
+      "label": "Catalogue publication (USGS)",
+      "min": 5,
+      "typical": 20,
+      "max": 60,
+      "status": "ASSUMPTION",
+      "why": "USGS says international events are posted on average within about 20 min. Min and max are our estimates; M4.4 is below USGS's global completeness level of M4.5, so posting can be slower or absent. NEMRC did not publish the 26 Aug signal because it didn't look like an earthquake.",
+      "source": "https://www.usgs.gov/faqs/how-quickly-earthquake-information-posted-usgs-website-and-sent-out-earthquake-notification"
+    },
+    {
+      "id": "sentinel_poll",
+      "label": "SENTINEL seismic poll",
+      "min": 0,
+      "typical": 0.5,
+      "max": 1,
+      "status": "VERIFIED",
+      "status_note": "Interval VERIFIED from code; request duration not measured (capped by the 15 s timeout, seismic.js:29).",
+      "why": "The page polls both catalogues every 60 s (poll_seconds in data/seismic_feed.json, used at frontend/mockup/src/seismic.js:8 and :154). Worst case one full interval; typical is the mean wait (30 s). The weather path still refreshes on the 30 + 15 min cycle (backend/main.py:45, frontend/mockup/src/live.js:7), but quakes no longer wait for it.",
+      "files": [
+        "data/seismic_feed.json",
+        "frontend/mockup/src/seismic.js:8",
+        "frontend/mockup/src/seismic.js:154",
+        "frontend/mockup/src/seismic.js:29"
+      ]
+    },
+    {
+      "id": "alert_logic",
+      "label": "Alert logic (4 agents)",
+      "min": 0.036,
+      "typical": 0.036,
+      "max": 0.072,
+      "status": "VERIFIED",
+      "why": "Each of 4 agent steps waits 380 + 160 ms (frontend/mockup/src/agents.js:57) = 2.16 s per run; a run already in progress queues one re-run (agents.js:60, :114), so at most 4.32 s.",
+      "files": [
+        "frontend/mockup/src/agents.js:57",
+        "frontend/mockup/src/agents.js:60",
+        "frontend/mockup/src/agents.js:114"
+      ],
+      "status_note": "For a quake, the Seismic log line is written in the same poll; no alert draft is created automatically, so the engineer acts from the log."
+    },
+    {
+      "id": "engineer_signoff",
+      "label": "Engineer sign-off",
+      "min": 1,
+      "typical": 5,
+      "max": 30,
+      "status": "ASSUMPTION",
+      "why": "Dispatch needs a human click on Approve & send (agents.js approve). The repo sends no push notification for drafts, so the engineer has to be watching the dashboard. Values are our estimates, not measured.",
+      "files": [
+        "frontend/mockup/src/agents.js:181"
+      ]
+    },
+    {
+      "id": "sms_dispatch",
+      "label": "SMS dispatch",
+      "min": 0.05,
+      "typical": 0.5,
+      "max": 5,
+      "status": "ASSUMPTION",
+      "status_note": "15 s request timeout VERIFIED; handset delivery time is an ASSUMPTION.",
+      "why": "The backend call to the SMS or Telegram API times out at 15 s (backend/notify.py:122, :136, :148, :158). Time from the gateway to the phone isn't measurable from the repo.",
+      "files": [
+        "backend/notify.py:122",
+        "backend/notify.py:136",
+        "backend/notify.py:148",
+        "backend/notify.py:158"
+      ]
+    }
+  ],
+  "order_note": "In the code, sign-off happens before the SMS goes out (Approve & send). Order doesn't change the total.",
+  "reference_timeline_26aug2026": {
+    "status": "ASSUMPTION",
+    "note": "Reported times, not from this repo. Use for comparison only.",
+    "events": [
+      {
+        "t_min": 0,
+        "what": "Ice-rock collapse, seismic signal recorded (08:37 NPT)"
+      },
+      {
+        "t_min": 8,
+        "what": "Debris flow reaches the border at Rasuwagadhi (about 08:45)"
+      },
+      {
+        "t_min": 13,
+        "what": "Syabrubesi gauge stops transmitting (08:50)"
+      },
+      {
+        "t_min": 38,
+        "what": "Government SMS alerts sent to Rasuwa, Nuwakot, Dhading, Chitwan (09:15-09:16)"
+      },
+      {
+        "t_min": 43,
+        "what": "Betrawati gauge stops transmitting (09:20)"
+      }
+    ],
+    "sources": [
+      "https://kathmandupost.com/national/2026/09/02/nepal-sent-its-disaster-alert-38-minutes-after-the-glacier-collapse-it-wasn-t-enough",
+      "https://globalnation.inquirer.net/336186/how-the-nepal-flood-unfolded-over-10-hours",
+      "https://kathmandupost.com/national/2026/08/28/what-triggered-the-rasuwa-flood-scientists-piece-together-a-complex-chain-of-events"
+    ]
+  },
+  "options": [
+    {
+      "id": "opt2_regional_network",
+      "label": "Direct feed from a Nepal regional network or on-site geophones",
+      "status": "ASSUMPTION",
+      "overrides": {
+        "seismic_detection": {
+          "min": 0.2,
+          "typical": 0.5,
+          "max": 2
+        },
+        "catalogue_publication": {
+          "min": 0.5,
+          "typical": 2,
+          "max": 5
+        }
+      },
+      "tradeoff": "Removes the catalogue wait, but needs a data agreement or hardware, upkeep, and filtering for rockfall and traffic false triggers."
+    },
+    {
+      "id": "opt3_crew_advisory",
+      "label": "Pre-authorized crew-only advisory",
+      "status": "ASSUMPTION",
+      "overrides": {
+        "engineer_signoff": {
+          "min": 0,
+          "typical": 0,
+          "max": 0
+        }
+      },
+      "tradeoff": "Plant crews get an advisory with no click needed; more false advisories reach crews, and public alerts still need full sign-off."
+    }
+  ],
+  "built": [
+    {
+      "id": "opt1_fast_seismic_poll",
+      "label": "Seismic-only check every minute",
+      "built_in": "frontend/mockup/src/seismic.js",
+      "date": "2026-12-18"
+    }
+  ]
+},"arrivals":{
+ "sinuosity": 1.3,
+ "speeds_kmh": [
+  20,
+  40,
+  60,
+  100
+ ],
+ "chains": [
+  {
+   "id": "rasuwa",
+   "label": "Bhotekoshi-Trishuli (Rasuwa scenario)",
+   "source_arrival_min": 8,
+   "source_arrival_status": "ASSUMPTION (reported): 26 Aug 2026 debris flow reached Rasuwagadhi about 8 min after the 08:37 collapse.",
+   "plants": [
+    {
+     "plant_id": "rasuwagadhi",
+     "name": "Rasuwagadhi",
+     "capacity_mw": 111,
+     "coord_confidence": "medium",
+     "coord_point": "license_center",
+     "segment_straight_km": null,
+     "cum_straight_km": 0.0,
+     "cum_river_km": 0.0,
+     "arrival_min": {
+      "20": 8.0,
+      "40": 8.0,
+      "60": 8.0,
+      "100": 8.0
+     }
+    },
+    {
+     "plant_id": "upper_trishuli_3a",
+     "name": "Upper Trishuli 3A",
+     "capacity_mw": 60,
+     "coord_confidence": "medium",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": 28.82,
+     "cum_straight_km": 28.82,
+     "cum_river_km": 37.46,
+     "arrival_min": {
+      "20": 120.4,
+      "40": 64.2,
+      "60": 45.5,
+      "100": 30.5
+     }
+    },
+    {
+     "plant_id": "trishuli",
+     "name": "Trishuli",
+     "capacity_mw": 24,
+     "coord_confidence": "medium",
+     "coord_point": "plant",
+     "segment_straight_km": 11.51,
+     "cum_straight_km": 40.33,
+     "cum_river_km": 52.43,
+     "arrival_min": {
+      "20": 165.3,
+      "40": 86.6,
+      "60": 60.4,
+      "100": 39.5
+     }
+    },
+    {
+     "plant_id": "devighat",
+     "name": "Devighat",
+     "capacity_mw": 15,
+     "coord_confidence": "medium",
+     "coord_point": "plant",
+     "segment_straight_km": 7.2,
+     "cum_straight_km": 47.53,
+     "cum_river_km": 61.78,
+     "arrival_min": {
+      "20": 193.4,
+      "40": 100.7,
+      "60": 69.8,
+      "100": 45.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marsyangdi",
+   "label": "Marsyangdi",
+   "source_arrival_min": 0,
+   "source_arrival_status": "ASSUMPTION: worst case, the event happens at the source plant (no reference event exists for this chain).",
+   "plants": [
+    {
+     "plant_id": "upper_marsyangdi_a",
+     "name": "Upper Marsyangdi A",
+     "capacity_mw": 50,
+     "coord_confidence": "medium",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": null,
+     "cum_straight_km": 0.0,
+     "cum_river_km": 0.0,
+     "arrival_min": {
+      "20": 0.0,
+      "40": 0.0,
+      "60": 0.0,
+      "100": 0.0
+     }
+    },
+    {
+     "plant_id": "middle_marsyangdi",
+     "name": "Middle Marsyangdi",
+     "capacity_mw": 70,
+     "coord_confidence": "high",
+     "coord_point": "dam",
+     "segment_straight_km": 13.37,
+     "cum_straight_km": 13.37,
+     "cum_river_km": 17.38,
+     "arrival_min": {
+      "20": 52.1,
+      "40": 26.1,
+      "60": 17.4,
+      "100": 10.4
+     }
+    },
+    {
+     "plant_id": "marsyangdi",
+     "name": "Marsyangdi",
+     "capacity_mw": 69,
+     "coord_confidence": "low",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": 31.88,
+     "cum_straight_km": 45.25,
+     "cum_river_km": 58.82,
+     "arrival_min": {
+      "20": 176.5,
+      "40": 88.2,
+      "60": 58.8,
+      "100": 35.3
+     }
+    }
+   ]
+  }
+ ]
+},"mc":{
+ "runs": 10000,
+ "seed": 42,
+ "distribution": "triangular(min, typical, max) per stage, stages summed",
+ "scenarios": [
+  {
+   "id": "baseline",
+   "label": "Current pipeline",
+   "total_min": {
+    "p10": 27.6,
+    "p50": 43.4,
+    "p90": 62.5,
+    "mean": 44.3
+   },
+   "stage_mean_min": {
+    "physical_event": 0.0,
+    "seismic_detection": 1.49,
+    "catalogue_publication": 28.45,
+    "sentinel_poll": 0.5,
+    "alert_logic": 0.05,
+    "engineer_signoff": 11.99,
+    "sms_dispatch": 1.85
+   },
+   "p_alert_before_wave": {
+    "rasuwagadhi": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "upper_trishuli_3a": {
+     "20": 1.0,
+     "40": 0.9189,
+     "60": 0.5586,
+     "100": 0.1561
+    },
+    "trishuli": {
+     "20": 1.0,
+     "40": 0.9997,
+     "60": 0.8735,
+     "100": 0.3916
+    },
+    "devighat": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 0.9635,
+     "100": 0.5454
+    },
+    "upper_marsyangdi_a": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "middle_marsyangdi": {
+     "20": 0.7193,
+     "40": 0.0759,
+     "60": 0.0073,
+     "100": 0.0001
+    },
+    "marsyangdi": {
+     "20": 1.0,
+     "40": 0.9998,
+     "60": 0.8495,
+     "100": 0.2752
+    }
+   }
+  },
+  {
+   "id": "opt2_regional_network_cumulative",
+   "label": "+ Direct feed from a Nepal regional network or on-site geophones",
+   "total_min": {
+    "p10": 9.9,
+    "p50": 16.9,
+    "p90": 27.4,
+    "mean": 17.8
+   },
+   "stage_mean_min": {
+    "physical_event": 0.0,
+    "seismic_detection": 0.9,
+    "catalogue_publication": 2.51,
+    "sentinel_poll": 0.5,
+    "alert_logic": 0.05,
+    "engineer_signoff": 11.99,
+    "sms_dispatch": 1.85
+   },
+   "p_alert_before_wave": {
+    "rasuwagadhi": {
+     "20": 0.0283,
+     "40": 0.0283,
+     "60": 0.0283,
+     "100": 0.0283
+    },
+    "upper_trishuli_3a": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 0.9579
+    },
+    "trishuli": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "devighat": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "upper_marsyangdi_a": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "middle_marsyangdi": {
+     "20": 1.0,
+     "40": 0.8712,
+     "60": 0.5243,
+     "100": 0.1284
+    },
+    "marsyangdi": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 0.9974
+    }
+   }
+  },
+  {
+   "id": "opt3_crew_advisory_cumulative",
+   "label": "+ Pre-authorized crew-only advisory",
+   "total_min": {
+    "p10": 3.9,
+    "p50": 5.7,
+    "p90": 7.8,
+    "mean": 5.8
+   },
+   "stage_mean_min": {
+    "physical_event": 0.0,
+    "seismic_detection": 0.9,
+    "catalogue_publication": 2.51,
+    "sentinel_poll": 0.5,
+    "alert_logic": 0.05,
+    "engineer_signoff": 0.0,
+    "sms_dispatch": 1.85
+   },
+   "p_alert_before_wave": {
+    "rasuwagadhi": {
+     "20": 0.9132,
+     "40": 0.9132,
+     "60": 0.9132,
+     "100": 0.9132
+    },
+    "upper_trishuli_3a": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "trishuli": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "devighat": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "upper_marsyangdi_a": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "middle_marsyangdi": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 0.9988
+    },
+    "marsyangdi": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    }
+   }
+  }
+ ]
+}}. Nothing here is hardcoded. */
+const WB = {"latency":{
+  "version": "1.0",
+  "units": "minutes",
+  "t0": "Onset of the physical event (mass movement or earthquake). 26 Aug 2026: collapse at 08:37 NPT (reported).",
+  "status_legend": {
+    "VERIFIED": "Read from this repo's code; file and line given.",
+    "ASSUMPTION": "Not verifiable from this repo. Value is our estimate; a source is given where one exists. Verify before quoting.",
+    "DEFINITION": "Fixed by how the timeline is defined."
+  },
+  "important": "The seismic feed is built: the page polls USGS and EMSC every 60 s (frontend/mockup/src/seismic.js, data/seismic_feed.json). How fast the catalogues publish is still an ASSUMPTION.",
+  "stages": [
+    {
+      "id": "physical_event",
+      "label": "Physical event",
+      "min": 0,
+      "typical": 0,
+      "max": 0,
+      "status": "DEFINITION",
+      "why": "Defines t = 0: the collapse or quake starts here and the seismic signal is emitted at once."
+    },
+    {
+      "id": "seismic_detection",
+      "label": "Seismic detection",
+      "min": 0.5,
+      "typical": 1,
+      "max": 3,
+      "status": "ASSUMPTION",
+      "why": "Waves must reach and be picked at regional stations. NEMRC recorded the 26 Aug signal (Kathmandu Post, 2 Sep 2026) but its pick time isn't published.",
+      "source": "https://kathmandupost.com/national/2026/09/02/nepal-sent-its-disaster-alert-38-minutes-after-the-glacier-collapse-it-wasn-t-enough"
+    },
+    {
+      "id": "catalogue_publication",
+      "label": "Catalogue publication (USGS)",
+      "min": 5,
+      "typical": 20,
+      "max": 60,
+      "status": "ASSUMPTION",
+      "why": "USGS says international events are posted on average within about 20 min. Min and max are our estimates; M4.4 is below USGS's global completeness level of M4.5, so posting can be slower or absent. NEMRC did not publish the 26 Aug signal because it didn't look like an earthquake.",
+      "source": "https://www.usgs.gov/faqs/how-quickly-earthquake-information-posted-usgs-website-and-sent-out-earthquake-notification"
+    },
+    {
+      "id": "sentinel_poll",
+      "label": "SENTINEL seismic poll",
+      "min": 0,
+      "typical": 0.5,
+      "max": 1,
+      "status": "VERIFIED",
+      "status_note": "Interval VERIFIED from code; request duration not measured (capped by the 15 s timeout, seismic.js:29).",
+      "why": "The page polls both catalogues every 60 s (poll_seconds in data/seismic_feed.json, used at frontend/mockup/src/seismic.js:8 and :154). Worst case one full interval; typical is the mean wait (30 s). The weather path still refreshes on the 30 + 15 min cycle (backend/main.py:45, frontend/mockup/src/live.js:7), but quakes no longer wait for it.",
+      "files": [
+        "data/seismic_feed.json",
+        "frontend/mockup/src/seismic.js:8",
+        "frontend/mockup/src/seismic.js:154",
+        "frontend/mockup/src/seismic.js:29"
+      ]
+    },
+    {
+      "id": "alert_logic",
+      "label": "Alert logic (4 agents)",
+      "min": 0.036,
+      "typical": 0.036,
+      "max": 0.072,
+      "status": "VERIFIED",
+      "why": "Each of 4 agent steps waits 380 + 160 ms (frontend/mockup/src/agents.js:57) = 2.16 s per run; a run already in progress queues one re-run (agents.js:60, :114), so at most 4.32 s.",
+      "files": [
+        "frontend/mockup/src/agents.js:57",
+        "frontend/mockup/src/agents.js:60",
+        "frontend/mockup/src/agents.js:114"
+      ],
+      "status_note": "For a quake, the Seismic log line is written in the same poll; no alert draft is created automatically, so the engineer acts from the log."
+    },
+    {
+      "id": "engineer_signoff",
+      "label": "Engineer sign-off",
+      "min": 1,
+      "typical": 5,
+      "max": 30,
+      "status": "ASSUMPTION",
+      "why": "Dispatch needs a human click on Approve & send (agents.js approve). The repo sends no push notification for drafts, so the engineer has to be watching the dashboard. Values are our estimates, not measured.",
+      "files": [
+        "frontend/mockup/src/agents.js:181"
+      ]
+    },
+    {
+      "id": "sms_dispatch",
+      "label": "SMS dispatch",
+      "min": 0.05,
+      "typical": 0.5,
+      "max": 5,
+      "status": "ASSUMPTION",
+      "status_note": "15 s request timeout VERIFIED; handset delivery time is an ASSUMPTION.",
+      "why": "The backend call to the SMS or Telegram API times out at 15 s (backend/notify.py:122, :136, :148, :158). Time from the gateway to the phone isn't measurable from the repo.",
+      "files": [
+        "backend/notify.py:122",
+        "backend/notify.py:136",
+        "backend/notify.py:148",
+        "backend/notify.py:158"
+      ]
+    }
+  ],
+  "order_note": "In the code, sign-off happens before the SMS goes out (Approve & send). Order doesn't change the total.",
+  "reference_timeline_26aug2026": {
+    "status": "ASSUMPTION",
+    "note": "Reported times, not from this repo. Use for comparison only.",
+    "events": [
+      {
+        "t_min": 0,
+        "what": "Ice-rock collapse, seismic signal recorded (08:37 NPT)"
+      },
+      {
+        "t_min": 8,
+        "what": "Debris flow reaches the border at Rasuwagadhi (about 08:45)"
+      },
+      {
+        "t_min": 13,
+        "what": "Syabrubesi gauge stops transmitting (08:50)"
+      },
+      {
+        "t_min": 38,
+        "what": "Government SMS alerts sent to Rasuwa, Nuwakot, Dhading, Chitwan (09:15-09:16)"
+      },
+      {
+        "t_min": 43,
+        "what": "Betrawati gauge stops transmitting (09:20)"
+      }
+    ],
+    "sources": [
+      "https://kathmandupost.com/national/2026/09/02/nepal-sent-its-disaster-alert-38-minutes-after-the-glacier-collapse-it-wasn-t-enough",
+      "https://globalnation.inquirer.net/336186/how-the-nepal-flood-unfolded-over-10-hours",
+      "https://kathmandupost.com/national/2026/08/28/what-triggered-the-rasuwa-flood-scientists-piece-together-a-complex-chain-of-events"
+    ]
+  },
+  "options": [
+    {
+      "id": "opt2_regional_network",
+      "label": "Direct feed from a Nepal regional network or on-site geophones",
+      "status": "ASSUMPTION",
+      "overrides": {
+        "seismic_detection": {
+          "min": 0.2,
+          "typical": 0.5,
+          "max": 2
+        },
+        "catalogue_publication": {
+          "min": 0.5,
+          "typical": 2,
+          "max": 5
+        }
+      },
+      "tradeoff": "Removes the catalogue wait, but needs a data agreement or hardware, upkeep, and filtering for rockfall and traffic false triggers."
+    },
+    {
+      "id": "opt3_crew_advisory",
+      "label": "Pre-authorized crew-only advisory",
+      "status": "ASSUMPTION",
+      "overrides": {
+        "engineer_signoff": {
+          "min": 0,
+          "typical": 0,
+          "max": 0
+        }
+      },
+      "tradeoff": "Plant crews get an advisory with no click needed; more false advisories reach crews, and public alerts still need full sign-off."
+    }
+  ],
+  "built": [
+    {
+      "id": "opt1_fast_seismic_poll",
+      "label": "Seismic-only check every minute",
+      "built_in": "frontend/mockup/src/seismic.js",
+      "date": "2026-12-18"
+    }
+  ]
+},"arrivals":{
+ "sinuosity": 1.3,
+ "speeds_kmh": [
+  20,
+  40,
+  60,
+  100
+ ],
+ "chains": [
+  {
+   "id": "rasuwa",
+   "label": "Bhotekoshi-Trishuli (Rasuwa scenario)",
+   "source_arrival_min": 8,
+   "source_arrival_status": "ASSUMPTION (reported): 26 Aug 2026 debris flow reached Rasuwagadhi about 8 min after the 08:37 collapse.",
+   "plants": [
+    {
+     "plant_id": "rasuwagadhi",
+     "name": "Rasuwagadhi",
+     "capacity_mw": 111,
+     "coord_confidence": "medium",
+     "coord_point": "license_center",
+     "segment_straight_km": null,
+     "cum_straight_km": 0.0,
+     "cum_river_km": 0.0,
+     "arrival_min": {
+      "20": 8.0,
+      "40": 8.0,
+      "60": 8.0,
+      "100": 8.0
+     }
+    },
+    {
+     "plant_id": "upper_trishuli_3a",
+     "name": "Upper Trishuli 3A",
+     "capacity_mw": 60,
+     "coord_confidence": "medium",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": 28.82,
+     "cum_straight_km": 28.82,
+     "cum_river_km": 37.46,
+     "arrival_min": {
+      "20": 120.4,
+      "40": 64.2,
+      "60": 45.5,
+      "100": 30.5
+     }
+    },
+    {
+     "plant_id": "trishuli",
+     "name": "Trishuli",
+     "capacity_mw": 24,
+     "coord_confidence": "medium",
+     "coord_point": "plant",
+     "segment_straight_km": 11.51,
+     "cum_straight_km": 40.33,
+     "cum_river_km": 52.43,
+     "arrival_min": {
+      "20": 165.3,
+      "40": 86.6,
+      "60": 60.4,
+      "100": 39.5
+     }
+    },
+    {
+     "plant_id": "devighat",
+     "name": "Devighat",
+     "capacity_mw": 15,
+     "coord_confidence": "medium",
+     "coord_point": "plant",
+     "segment_straight_km": 7.2,
+     "cum_straight_km": 47.53,
+     "cum_river_km": 61.78,
+     "arrival_min": {
+      "20": 193.4,
+      "40": 100.7,
+      "60": 69.8,
+      "100": 45.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marsyangdi",
+   "label": "Marsyangdi",
+   "source_arrival_min": 0,
+   "source_arrival_status": "ASSUMPTION: worst case, the event happens at the source plant (no reference event exists for this chain).",
+   "plants": [
+    {
+     "plant_id": "upper_marsyangdi_a",
+     "name": "Upper Marsyangdi A",
+     "capacity_mw": 50,
+     "coord_confidence": "medium",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": null,
+     "cum_straight_km": 0.0,
+     "cum_river_km": 0.0,
+     "arrival_min": {
+      "20": 0.0,
+      "40": 0.0,
+      "60": 0.0,
+      "100": 0.0
+     }
+    },
+    {
+     "plant_id": "middle_marsyangdi",
+     "name": "Middle Marsyangdi",
+     "capacity_mw": 70,
+     "coord_confidence": "high",
+     "coord_point": "dam",
+     "segment_straight_km": 13.37,
+     "cum_straight_km": 13.37,
+     "cum_river_km": 17.38,
+     "arrival_min": {
+      "20": 52.1,
+      "40": 26.1,
+      "60": 17.4,
+      "100": 10.4
+     }
+    },
+    {
+     "plant_id": "marsyangdi",
+     "name": "Marsyangdi",
+     "capacity_mw": 69,
+     "coord_confidence": "low",
+     "coord_point": "license_range_mid",
+     "segment_straight_km": 31.88,
+     "cum_straight_km": 45.25,
+     "cum_river_km": 58.82,
+     "arrival_min": {
+      "20": 176.5,
+      "40": 88.2,
+      "60": 58.8,
+      "100": 35.3
+     }
+    }
+   ]
+  }
+ ]
+},"mc":{
+ "runs": 10000,
+ "seed": 42,
+ "distribution": "triangular(min, typical, max) per stage, stages summed",
+ "scenarios": [
+  {
+   "id": "baseline",
+   "label": "Current pipeline",
+   "total_min": {
+    "p10": 27.6,
+    "p50": 43.4,
+    "p90": 62.5,
+    "mean": 44.3
+   },
+   "stage_mean_min": {
+    "physical_event": 0.0,
+    "seismic_detection": 1.49,
+    "catalogue_publication": 28.45,
+    "sentinel_poll": 0.5,
+    "alert_logic": 0.05,
+    "engineer_signoff": 11.99,
+    "sms_dispatch": 1.85
+   },
+   "p_alert_before_wave": {
+    "rasuwagadhi": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "upper_trishuli_3a": {
+     "20": 1.0,
+     "40": 0.9189,
+     "60": 0.5586,
+     "100": 0.1561
+    },
+    "trishuli": {
+     "20": 1.0,
+     "40": 0.9997,
+     "60": 0.8735,
+     "100": 0.3916
+    },
+    "devighat": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 0.9635,
+     "100": 0.5454
+    },
+    "upper_marsyangdi_a": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "middle_marsyangdi": {
+     "20": 0.7193,
+     "40": 0.0759,
+     "60": 0.0073,
+     "100": 0.0001
+    },
+    "marsyangdi": {
+     "20": 1.0,
+     "40": 0.9998,
+     "60": 0.8495,
+     "100": 0.2752
+    }
+   }
+  },
+  {
+   "id": "opt2_regional_network_cumulative",
+   "label": "+ Direct feed from a Nepal regional network or on-site geophones",
+   "total_min": {
+    "p10": 9.9,
+    "p50": 16.9,
+    "p90": 27.4,
+    "mean": 17.8
+   },
+   "stage_mean_min": {
+    "physical_event": 0.0,
+    "seismic_detection": 0.9,
+    "catalogue_publication": 2.51,
+    "sentinel_poll": 0.5,
+    "alert_logic": 0.05,
+    "engineer_signoff": 11.99,
+    "sms_dispatch": 1.85
+   },
+   "p_alert_before_wave": {
+    "rasuwagadhi": {
+     "20": 0.0283,
+     "40": 0.0283,
+     "60": 0.0283,
+     "100": 0.0283
+    },
+    "upper_trishuli_3a": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 0.9579
+    },
+    "trishuli": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "devighat": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "upper_marsyangdi_a": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "middle_marsyangdi": {
+     "20": 1.0,
+     "40": 0.8712,
+     "60": 0.5243,
+     "100": 0.1284
+    },
+    "marsyangdi": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 0.9974
+    }
+   }
+  },
+  {
+   "id": "opt3_crew_advisory_cumulative",
+   "label": "+ Pre-authorized crew-only advisory",
+   "total_min": {
+    "p10": 3.9,
+    "p50": 5.7,
+    "p90": 7.8,
+    "mean": 5.8
+   },
+   "stage_mean_min": {
+    "physical_event": 0.0,
+    "seismic_detection": 0.9,
+    "catalogue_publication": 2.51,
+    "sentinel_poll": 0.5,
+    "alert_logic": 0.05,
+    "engineer_signoff": 0.0,
+    "sms_dispatch": 1.85
+   },
+   "p_alert_before_wave": {
+    "rasuwagadhi": {
+     "20": 0.9132,
+     "40": 0.9132,
+     "60": 0.9132,
+     "100": 0.9132
+    },
+    "upper_trishuli_3a": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "trishuli": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "devighat": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    },
+    "upper_marsyangdi_a": {
+     "20": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "100": 0.0
+    },
+    "middle_marsyangdi": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 0.9988
+    },
+    "marsyangdi": {
+     "20": 1.0,
+     "40": 1.0,
+     "60": 1.0,
+     "100": 1.0
+    }
+   }
+  }
+ ]
+}};
+
+function wbBadge(status){
+  const s = String(status||"").toUpperCase();
+  return h("span",{class:"wbb "+(s==="VERIFIED"?"ok":s==="DEFINITION"?"def":"asm"),text:s||"?"});
+}
+const wbRange = s => s.min===s.max ? `${s.typical} min` : `${s.min} / ${s.typical} / ${s.max} min`;
+const wbPct = p => p==null ? "n/a" : `${Math.round(p*100)}%`;
+const wbCls = p => p>=0.9 ? "g" : p>=0.5 ? "a" : "r";
+
+function wbTimeline(stages){
+  const tot = stages.reduce((a,s)=>a+s.typical,0) || 1;
+  const bar = h("div",{class:"wbbar"}, stages.filter(s=>s.max>0).map(s=>{
+    const w = Math.max(2.5, 100*s.typical/tot);
+    return h("div",{class:"wbseg "+(String(s.status).toUpperCase()==="VERIFIED"?"ok":"asm"),style:`flex:0 0 ${w}%`,
+      title:`${s.label}: ${wbRange(s)} (${s.status})`}, h("span",{text:s.typical>=3?`${s.label} ${s.typical}m`:""}));
+  }));
+  const rows = stages.map(s=>h("div",{class:"wbrow"},
+    h("div",{class:"wbl"},h("b",{text:s.label}),wbBadge(s.status)),
+    h("div",{class:"wbv",text:wbRange(s)}),
+    h("div",{class:"wbw",text:s.why + (s.status_note?` (${s.status_note})`:"")})));
+  return [bar, h("div",{class:"wbaxis"},h("span",{text:"event"}),h("span",{text:`sum of typical values: ${Math.round(tot*10)/10} min`})), h("div",{class:"wbrows"},rows)];
+}
+
+function wbArrivals(chain, sc){
+  const speeds = WB.arrivals.speeds_kmh.map(String);
+  return h("table",{class:"wbt"},
+    h("thead",{},h("tr",{},h("th",{text:"Plant"}),h("th",{text:"River km"}),speeds.map(v=>h("th",{text:`${v} km/h`})))),
+    h("tbody",{},chain.plants.map(r=>h("tr",{},
+      h("td",{},h("b",{text:r.name}),h("small",{text:` ${r.capacity_mw} MW${r.coord_confidence&&r.coord_confidence!=="high"?` · coords ${r.coord_confidence}`:""}`})),
+      h("td",{text:String(r.cum_river_km)}),
+      speeds.map(v=>{ const p=sc.p_alert_before_wave[r.plant_id][v];
+        return h("td",{class:"wbc "+wbCls(p)},h("div",{text:`${r.arrival_min[v]} min`}),h("small",{text:`alert first: ${wbPct(p)}`}));})))));
+}
+
+function openBudget(){
+  const L = WB.latency, A = WB.arrivals, M = WB.mc, base = M.scenarios[0];
+  const ras = A.chains.find(c=>c.id==="rasuwa") || A.chains[0];
+  const ref = L.reference_timeline_26aug2026;
+  modal(h("div",{class:"wb"},
+    h("h2",{text:"Warning-time budget"}),
+    h("p",{class:"small",text:"How long from a mass movement or quake to an engineer-authorized alert, and whether that beats the wave to each plant downstream."}),
+    h("div",{class:"wbnote"},wbBadge("ASSUMPTION"),h("span",{text:` ${L.important} Values marked ASSUMPTION are estimates to verify; VERIFIED values are read from the code.`})),
+    h("h3",{text:"Pipeline stages (min / typical / max)"}),
+    wbTimeline(L.stages),
+    h("div",{class:"wbkpi"},
+      h("div",{},h("small",{text:"Median event to authorized alert"}),h("b",{text:`${base.total_min.p50} min`})),
+      h("div",{},h("small",{text:"80% of runs between"}),h("b",{text:`${base.total_min.p10} and ${base.total_min.p90} min`})),
+      h("div",{},h("small",{text:"Monte Carlo"}),h("b",{text:`${M.runs.toLocaleString("en-US")} runs`}))),
+    h("h3",{text:`Downstream arrival: ${ras.label}`}),
+    h("p",{class:"small"},`Wave reaches the source plant at ${ras.source_arrival_min} min `,wbBadge("ASSUMPTION"),
+      ` (${ras.source_arrival_status.replace(/^ASSUMPTION\s*/,"")}). River km = straight line × ${A.sinuosity} `,wbBadge("ASSUMPTION"),
+      `. Each cell: wave arrival after the event, and the share of runs where the alert lands first.`),
+    wbArrivals(ras, base),
+    h("h3",{text:"What faster stages would buy"}),
+    h("table",{class:"wbt"},
+      h("thead",{},h("tr",{},h("th",{text:"Scenario (cumulative)"}),h("th",{text:"Median alert"}),h("th",{text:"Status"}))),
+      h("tbody",{},M.scenarios.map(s=>h("tr",{},h("td",{text:s.label}),h("td",{text:`${s.total_min.p50} min`}),
+        h("td",{},wbBadge(s.id==="baseline"?"MIXED":"ASSUMPTION")))))),
+    ref ? [h("h3",{text:"Reference: 26 Aug 2026 Rasuwa flood (reported)"}),
+      h("div",{class:"wbref"},wbBadge(ref.status),ref.events.map(e=>h("div",{},h("b",{text:`+${e.t_min} min`}),h("span",{text:` ${e.what}`}))))] : null
+  ));
+}
+
+(function(){
+  const about = $("#aboutBtn");
+  if(about && !$("#budgetBtn")){
+    about.before(h("button",{class:"btn hide-s",id:"budgetBtn",type:"button",title:"Warning-time budget",onclick:openBudget},"Warning budget"));
+  }
+  if(new URLSearchParams(location.search).has("budget")) setTimeout(openBudget,1500);
+})();
+
+/* ---------- seismic feed: USGS + EMSC earthquakes, polled from the browser ----------
+   Config (sources, area, poll interval, watch radius) is data/seismic_feed.json, embedded by build.py at {
+  "version": "1.0",
+  "note": "Config for the browser seismic feed (frontend/mockup/src/seismic.js). Embedded by build.py. Quakes are shown beside the ML scores; they never change a flood or landslide score.",
+  "sources": [
+    {
+      "id": "usgs",
+      "label": "USGS",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "params": "format=geojson&orderby=time",
+      "status": "VERIFIED",
+      "why": "FDSN event API. Answers with Access-Control-Allow-Origin: * (checked 18 Dec 2026), so the page can call it directly with no backend or key."
+    },
+    {
+      "id": "emsc",
+      "label": "EMSC",
+      "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
+      "params": "format=json&orderby=time",
+      "status": "VERIFIED",
+      "why": "FDSN event API of the European-Mediterranean Seismological Centre. Also CORS-open (checked 18 Dec 2026). It carries smaller Himalayan events, many contributed by India's NCS (author code NDI)."
+    }
+  ],
+  "bbox": {
+    "minlat": 26.0, "maxlat": 31.5, "minlon": 79.5, "maxlon": 89.0,
+    "status": "DEFINITION",
+    "why": "Nepal plus the Tibet and India border belts upstream of the monitored rivers."
+  },
+  "poll_seconds": {
+    "value": 60,
+    "status": "DEFINITION",
+    "why": "Our design choice: one small request per source per minute."
+  },
+  "window_days": {"value": 7, "status": "DEFINITION", "why": "How far back the map shows quakes."},
+  "min_magnitude": {
+    "value": 2.5,
+    "status": "ASSUMPTION",
+    "why": "Display cut-off we chose. Neither catalogue is complete at this size; USGS's global completeness level is M4.5."
+  },
+  "watch_radius_km": {
+    "value": 100,
+    "status": "ASSUMPTION",
+    "why": "Operator setting, not a damage model: plants within this straight-line distance of a quake are flagged for a manual check. Tune it before relying on it."
+  },
+  "dedupe": {
+    "seconds": 60, "km": 50,
+    "status": "ASSUMPTION",
+    "why": "Two catalogue entries closer than this in time and space are treated as one quake."
+  },
+  "request_timeout_seconds": {"value": 15, "status": "DEFINITION", "why": "A source that doesn't answer in time is marked offline for that poll."},
+  "historical_checks": [
+    {
+      "id": "gorkha_2015",
+      "label": "Gorkha earthquake, 25 Apr 2015",
+      "start": "2015-04-25T06:00:00Z", "end": "2015-04-27T06:00:00Z", "min_magnitude": 4.5,
+      "why": "Replays a real catalogue window through the same code path, so the feed can be demonstrated when recent quakes are small."
+    }
+  ]
+}
+.
+   Both catalogues are CORS-open, so this runs in replay, timeline and live mode, with or without the backend.
+   Quakes are shown beside the model scores and logged for the operator; they never change a flood or landslide score. */
+const SQ = {
+  "version": "1.0",
+  "note": "Config for the browser seismic feed (frontend/mockup/src/seismic.js). Embedded by build.py. Quakes are shown beside the ML scores; they never change a flood or landslide score.",
+  "sources": [
+    {
+      "id": "usgs",
+      "label": "USGS",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "params": "format=geojson&orderby=time",
+      "status": "VERIFIED",
+      "why": "FDSN event API. Answers with Access-Control-Allow-Origin: * (checked 18 Dec 2026), so the page can call it directly with no backend or key."
+    },
+    {
+      "id": "emsc",
+      "label": "EMSC",
+      "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
+      "params": "format=json&orderby=time",
+      "status": "VERIFIED",
+      "why": "FDSN event API of the European-Mediterranean Seismological Centre. Also CORS-open (checked 18 Dec 2026). It carries smaller Himalayan events, many contributed by India's NCS (author code NDI)."
+    }
+  ],
+  "bbox": {
+    "minlat": 26.0, "maxlat": 31.5, "minlon": 79.5, "maxlon": 89.0,
+    "status": "DEFINITION",
+    "why": "Nepal plus the Tibet and India border belts upstream of the monitored rivers."
+  },
+  "poll_seconds": {
+    "value": 60,
+    "status": "DEFINITION",
+    "why": "Our design choice: one small request per source per minute."
+  },
+  "window_days": {"value": 7, "status": "DEFINITION", "why": "How far back the map shows quakes."},
+  "min_magnitude": {
+    "value": 2.5,
+    "status": "ASSUMPTION",
+    "why": "Display cut-off we chose. Neither catalogue is complete at this size; USGS's global completeness level is M4.5."
+  },
+  "watch_radius_km": {
+    "value": 100,
+    "status": "ASSUMPTION",
+    "why": "Operator setting, not a damage model: plants within this straight-line distance of a quake are flagged for a manual check. Tune it before relying on it."
+  },
+  "dedupe": {
+    "seconds": 60, "km": 50,
+    "status": "ASSUMPTION",
+    "why": "Two catalogue entries closer than this in time and space are treated as one quake."
+  },
+  "request_timeout_seconds": {"value": 15, "status": "DEFINITION", "why": "A source that doesn't answer in time is marked offline for that poll."},
+  "historical_checks": [
+    {
+      "id": "gorkha_2015",
+      "label": "Gorkha earthquake, 25 Apr 2015",
+      "start": "2015-04-25T06:00:00Z", "end": "2015-04-27T06:00:00Z", "min_magnitude": 4.5,
+      "why": "Replays a real catalogue window through the same code path, so the feed can be demonstrated when recent quakes are small."
+    }
+  ]
+}
+;
+const SQS = {events:[], src:{}, last:null, timer:null, hist:null, days:SQ.window_days.value, seen:new Set(), first:true, busy:false,
+  layer:L.layerGroup().addTo(map)};
+const SQ_POLL_MS = SQ.poll_seconds.value*1000;
+const SQ_R = SQ.watch_radius_km.value;
+
+function sqUrl(s, start, end, minmag){
+  const b=SQ.bbox, emsc=s.id==="emsc", p=new URLSearchParams(s.params);
+  p.set(emsc?"minlat":"minlatitude",b.minlat); p.set(emsc?"maxlat":"maxlatitude",b.maxlat);
+  p.set(emsc?"minlon":"minlongitude",b.minlon); p.set(emsc?"maxlon":"maxlongitude",b.maxlon);
+  p.set(emsc?"minmag":"minmagnitude",minmag); p.set("starttime",start); if(end) p.set("endtime",end);
+  p.set("limit","500");
+  return `${s.url}?${p}`;
+}
+function sqParse(s, j){
+  return (j.features||[]).map(f=>{
+    const pr=f.properties||{}, c=(f.geometry||{}).coordinates||[];
+    if(s.id==="emsc") return {id:"emsc:"+f.id, src:["EMSC"+(pr.auth&&pr.auth!=="EMSC"?` (${pr.auth})`:"")], t:Date.parse(pr.time), mag:pr.mag, mt:pr.magtype,
+      place:pr.flynn_region?pr.flynn_region.charAt(0)+pr.flynn_region.slice(1).toLowerCase():"", lat:c[1], lon:c[0],
+      depth:pr.depth!=null?pr.depth:-c[2], url:`https://www.seismicportal.eu/eventdetails.html?unid=${encodeURIComponent(pr.unid||f.id)}`};
+    return {id:"usgs:"+f.id, src:["USGS"], t:pr.time, mag:pr.mag, mt:pr.magType, place:pr.place||"", lat:c[1], lon:c[0], depth:c[2], url:pr.url};
+  }).filter(e=>Number.isFinite(e.t)&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)&&e.mag!=null);
+}
+async function sqFetch(s, start, end, minmag){
+  const ac=new AbortController(), to=setTimeout(()=>ac.abort(),SQ.request_timeout_seconds.value*1000);
+  try{
+    const r=await fetch(sqUrl(s,start,end,minmag),{signal:ac.signal});
+    if(r.status===204) return [];  // FDSN: no events
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+    return sqParse(s, await r.json());
+  } finally { clearTimeout(to); }
+}
+// one quake reported by both catalogues -> one entry (first kept, sources merged)
+function sqMerge(list){
+  const out=[];
+  for(const e of list.sort((a,b)=>a.t-b.t)){
+    const d=out.find(o=>Math.abs(o.t-e.t)<=SQ.dedupe.seconds*1000 && km(o,e)<=SQ.dedupe.km);
+    if(d){ d.src=[...new Set([...d.src,...e.src])]; d.ids.push(e.id); } else out.push({...e, ids:[e.id]});
+  }
+  return out.sort((a,b)=>b.t-a.t);
+}
+const sqNear = e => D.plants.map(p=>({id:p.id, name:p.name, d:km(p,e)})).sort((a,b)=>a.d-b.d);
+const sqIso = ms => new Date(ms).toISOString();
+const sqMag = e => `M${Number(e.mag).toFixed(1)}`;
+
+function sqDraw(){
+  SQS.layer.clearLayers();
+  const now=Date.now();
+  for(const e of SQS.events){
+    const n=sqNear(e), inR=n.filter(x=>x.d<=SQ_R), age=(now-e.t)/36e5;
+    const col=inR.length?"#ef4444":(!SQS.hist&&age<24)?"#f59e0b":"#94a3b8";
+    L.circleMarker([e.lat,e.lon],{radius:Math.max(4,3+2*e.mag),color:col,weight:1.5,fillColor:col,fillOpacity:.35})
+      .bindPopup(`<b>${sqMag(e)}</b> ${e.place}<br>${npt(sqIso(e.t))} NPT \u00b7 depth ${Math.round(e.depth)} km<br>`+
+        `Sources: ${e.src.join(" + ")}<br>Nearest plant: ${n[0].name}, ${n[0].d} km${inR.length>1?` (${inR.length} plants within ${SQ_R} km)`:""}<br>`+
+        `<a href="${e.url}" target="_blank" rel="noopener">Catalogue page</a>`)
+      .addTo(SQS.layer);
+  }
+}
+function sqChip(){
+  const c=$("#quakeChip"); if(!c) return;
+  const ok=Object.values(SQS.src).filter(s=>s.ok).length, near=SQS.events.filter(e=>sqNear(e)[0].d<=SQ_R).length;
+  c.dataset.st = SQS.hist?"hist": !SQS.last?"wait": !ok?"off": near?"near":"ok";
+  $("#quakeTxt").textContent = SQS.hist ? `Seismic \u00b7 ${SQS.hist.label.split(",")[0]}`
+    : !SQS.last ? "Seismic\u2026" : !ok ? "Seismic offline"
+    : `Seismic \u00b7 ${SQS.events.length} in ${SQS.days} d${near?` \u00b7 ${near} near plants`:""}`;
+  c.title = SQS.last ? `Last poll ${new Date(SQS.last).toLocaleTimeString("en-GB",{hour12:false})}. Click for details.` : "Loading quakes";
+}
+function sqLogNew(e){
+  const n=sqNear(e), inR=n.filter(x=>x.d<=SQ_R);
+  const where = inR.length ? `Within ${SQ_R} km: ${inR.slice(0,4).map(x=>`[[${x.id}|${x.name}]] ${x.d} km`).join(", ")}${inR.length>4?` and ${inR.length-4} more`:""}.`
+    : `Nearest plant: [[${n[0].id}|${n[0].name}]], ${n[0].d} km.`;
+  log("quake",`**${sqMag(e)}** ${e.place}, ${npt(sqIso(e.t))} NPT, depth ${Math.round(e.depth)} km (${e.src.join(" + ")}). ${where}${inR.length?" Not a model score: check slopes, intakes and glacial lakes upstream.":""}`, inR.length?"up":"");
+}
+async function sqLoad(start, end, minmag){
+  const res=await Promise.allSettled(SQ.sources.map(s=>sqFetch(s,start,end,minmag)));
+  const all=[];
+  res.forEach((r,i)=>{ const s=SQ.sources[i];
+    SQS.src[s.id] = r.status==="fulfilled" ? {ok:true, n:r.value.length} : {ok:false, err:r.reason&&r.reason.name==="AbortError"?"timed out":String(r.reason&&r.reason.message||r.reason)};
+    if(r.status==="fulfilled") all.push(...r.value); });
+  return {all, anyOk:res.some(r=>r.status==="fulfilled")};
+}
+async function sqPoll(){
+  if(SQS.busy||SQS.hist) return;
+  SQS.busy=true;
+  try{
+    const start=sqIso(Date.now()-SQS.days*864e5).slice(0,19);
+    const wasOff=SQS.last && !Object.values(SQS.src).some(s=>s.ok);
+    const {all, anyOk}=await sqLoad(start, null, SQ.min_magnitude.value);
+    SQS.last=Date.now();
+    if(!anyOk){ if(SQS.first||!wasOff) log("quake","Seismic feed offline: neither USGS nor EMSC answered. Retrying every minute.","warn"); SQS.first=false; sqChip(); return; }
+    const ev=sqMerge(all), fresh=ev.filter(e=>!e.ids.some(id=>SQS.seen.has(id)));
+    ev.forEach(e=>e.ids.forEach(id=>SQS.seen.add(id)));
+    SQS.events=ev; sqDraw(); sqChip();
+    if(SQS.first){
+      const near=ev.filter(e=>sqNear(e)[0].d<=SQ_R);
+      log("quake",`Seismic feed on (${SQ.sources.map(s=>s.label).join(" + ")}, every ${SQ.poll_seconds.value} s). **${ev.length}** quakes M${SQ.min_magnitude.value}+ in the last ${SQS.days} days, ${near.length} within ${SQ_R} km of a plant.`);
+      if(near[0]) sqLogNew(near[0]);
+      SQS.first=false;
+    } else fresh.sort((a,b)=>a.t-b.t).forEach(sqLogNew);
+  } finally { SQS.busy=false; }
+}
+async function sqHistorical(hc){
+  SQS.hist=hc; sqChip();
+  log("quake",`Loading historical check: ${hc.label} (M${hc.min_magnitude}+). Live polling paused.`);
+  const {all, anyOk}=await sqLoad(hc.start.slice(0,19), hc.end.slice(0,19), hc.min_magnitude);
+  if(SQS.hist!==hc) return;
+  if(!anyOk){ log("quake","Historical check failed: neither catalogue answered.","warn"); return; }
+  SQS.events=sqMerge(all); sqDraw(); sqChip();
+  const top=[...SQS.events].sort((a,b)=>b.mag-a.mag)[0];
+  log("quake",`${hc.label}: **${SQS.events.length}** catalogue quakes M${hc.min_magnitude}+ in the window.`);
+  if(top){ sqLogNew(top); map.flyTo([top.lat,top.lon],7.5,{duration:.8}); }
+}
+function sqLive(days){
+  SQS.hist=null; SQS.days=days||SQS.days; SQS.first=true; SQS.seen.clear(); sqChip(); return sqPoll();
+}
+
+function openSeismic(){
+  const rows=SQS.events.slice(0,60).map(e=>{ const n=sqNear(e), inR=n.filter(x=>x.d<=SQ_R);
+    return h("tr",{},
+      h("td",{text:npt(sqIso(e.t))}), h("td",{},h("b",{text:sqMag(e)})), h("td",{text:e.place}), h("td",{text:`${Math.round(e.depth)} km`}),
+      h("td",{text:inR.length?inR.map(x=>`${x.name} ${x.d} km`).join(", "):`${n[0].name} ${n[0].d} km`, class:inR.length?"sqnear":""}),
+      h("td",{},h("a",{href:e.url,target:"_blank",rel:"noopener",text:e.src.join(" + ")})));});
+  const cfg=[["Poll interval",`${SQ.poll_seconds.value} s`,SQ.poll_seconds],["Minimum magnitude",`M${SQ.min_magnitude.value}`,SQ.min_magnitude],
+    ["Watch radius",`${SQ_R} km`,SQ.watch_radius_km],["Same quake if within",`${SQ.dedupe.seconds} s and ${SQ.dedupe.km} km`,SQ.dedupe]];
+  modal(h("div",{class:"wb"},
+    h("h2",{text:"Seismic feed"}),
+    h("p",{class:"small",text:"Earthquakes from the USGS and EMSC catalogues, polled straight from this page. Quakes are shown for the operator to act on; they don't change the flood or landslide scores."}),
+    h("div",{class:"sqsrc"},SQ.sources.map(s=>{ const st=SQS.src[s.id];
+      return h("div",{},h("b",{text:s.label}),h("span",{class:"wbb "+(st?st.ok?"ok":"asm":"def"),text:st?st.ok?`OK \u00b7 ${st.n} events`:`OFFLINE \u00b7 ${st.err}`:"WAITING"}));}),
+      h("small",{text:SQS.last?`Last poll ${new Date(SQS.last).toLocaleTimeString("en-GB",{hour12:false})}${SQS.hist?" (historical check)":""}`:"Not polled yet"})),
+    h("div",{class:"sqbtns"},
+      [1,7,30].map(d=>h("button",{class:"btn"+(!SQS.hist&&SQS.days===d?" on":""),type:"button",onclick:async()=>{await sqLive(d); openSeismic();}},d===1?"Last 24 h":`Last ${d} days`)),
+      SQ.historical_checks.map(hc=>h("button",{class:"btn"+(SQS.hist===hc?" on":""),type:"button",onclick:async()=>{await sqHistorical(hc); openSeismic();}},hc.label))),
+    h("h3",{text:SQS.hist?`${SQS.hist.label} (historical check)`:`Quakes M${SQ.min_magnitude.value}+ in the last ${SQS.days} days`}),
+    rows.length?h("table",{class:"wbt sqt"},
+      h("thead",{},h("tr",{},["Time (NPT)","Mag","Where","Depth",`Plants within ${SQ_R} km (else nearest)`,"Source"].map(t=>h("th",{text:t})))),
+      h("tbody",{},rows)):h("p",{class:"small",text:"No quakes in this window."}),
+    SQS.events.length>60?h("p",{class:"small",text:`Showing the latest 60 of ${SQS.events.length}.`}):null,
+    h("h3",{text:"Settings"}),
+    h("div",{class:"wbrows"},cfg.map(([k,v,c])=>h("div",{class:"wbrow"},h("div",{class:"wbl"},h("b",{text:k}),wbBadge(c.status)),h("div",{class:"wbv",text:v}),h("div",{class:"wbw",text:c.why}))))
+  ));
+}
+
+(function(){
+  const sp=document.querySelector("header .spacer");
+  if(sp && !$("#quakeChip")) sp.before(h("button",{class:"chip quake",id:"quakeChip",type:"button",onclick:openSeismic,"data-st":"wait"},
+    h("span",{class:"dot"}),h("span",{id:"quakeTxt",text:"Seismic\u2026"})));
+  sqChip();
+  setTimeout(sqPoll,800);
+  SQS.timer=setInterval(sqPoll,SQ_POLL_MS);
+  if(new URLSearchParams(location.search).has("seismic")) setTimeout(openSeismic,2500);
+})();
 
 </script></body></html>
