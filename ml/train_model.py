@@ -160,7 +160,12 @@ def calibrate_cv(O, raw, target):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="smoke test: 2 folds, no tuning/ablations")
+    ap.add_argument("--legacy", action="store_true", help="run the pre-leakfix pipeline anyway (overwrites artifacts)")
     a = ap.parse_args()
+    if not a.legacy:
+        raise SystemExit("train_model.main is the PRE-LEAKFIX pipeline (same-day discharge, all-years p95/labels, tuning on "
+                         "test years; see MODEL_CARD.md 'Leakage found and fixed'). It would overwrite the deployed rung-D "
+                         "flood model. Use retrain_flood_rungD.py, or pass --legacy to reproduce the old numbers.")
     t0 = time.time()
     log = lambda *x: print(f"[{time.time() - t0:6.0f}s]", *x, flush=True)
 

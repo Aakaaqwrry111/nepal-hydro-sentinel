@@ -12,6 +12,7 @@ import json
 import numpy as np
 import pandas as pd
 
+from fetch_data import lag_hourly_discharge
 from inference import ART, ROOT
 
 EVENT = {
@@ -45,7 +46,8 @@ def main():
     o = pd.read_parquet(ART / "oof_predictions.parquet")
     o = o[(o.time >= t0) & (o.time <= t1)]
     h = pd.read_parquet(ROOT / "data/historical_weather.parquet")
-    h = h[(h.time >= t0 - pd.Timedelta(hours=24)) & (h.time <= t1)]
+    h = lag_hourly_discharge(h[(h.time >= t0 - pd.Timedelta(hours=48)) & (h.time <= t1)])  # what the model saw: yesterday's GloFAS
+    h = h[h.time >= t0 - pd.Timedelta(hours=24)]
     times = pd.date_range(t0, t1, freq="h")
     plants = {}
     for pid, g in o.groupby("plant_id"):

@@ -62,94 +62,113 @@
     "doy_cos"
    ],
    "oof": {
-    "pr_auc": 0.6839,
-    "roc_auc": 0.9586,
-    "n_pos": 112845,
-    "pos_rate": 0.041
+    "pr_auc": 0.5713,
+    "roc_auc": 0.9488,
+    "n_pos": 115039,
+    "pos_rate": 0.042
    },
-   "brier_calibrated": 0.02033,
-   "brier_climatology": 0.03935,
+   "brier_calibrated": 0.02562,
+   "brier_climatology": 0.04028,
    "baselines": {
     "persistence_discharge_ratio": {
-     "pr_auc": 0.6413,
-     "roc_auc": 0.9378,
-     "n_pos": 112845,
-     "pos_rate": 0.041
+     "pr_auc": 0.4984,
+     "roc_auc": 0.9244,
+     "n_pos": 115039,
+     "pos_rate": 0.042
     },
     "regional_rain_24h": {
-     "pr_auc": 0.2479,
-     "roc_auc": 0.8796,
-     "n_pos": 112845,
-     "pos_rate": 0.041
+     "pr_auc": 0.2493,
+     "roc_auc": 0.8785,
+     "n_pos": 115039,
+     "pos_rate": 0.042
     }
    },
    "onset_only": {
     "model": {
-     "pr_auc": 0.1146,
-     "roc_auc": 0.9121,
-     "n_pos": 40128,
-     "pos_rate": 0.0154
+     "pr_auc": 0.1432,
+     "roc_auc": 0.9112,
+     "n_pos": 48533,
+     "pos_rate": 0.0187
     },
     "persistence": {
-     "pr_auc": 0.0559,
-     "roc_auc": 0.8521,
-     "n_pos": 40128,
-     "pos_rate": 0.0154
+     "pr_auc": 0.0772,
+     "roc_auc": 0.854,
+     "n_pos": 48533,
+     "pos_rate": 0.0187
     },
     "regional_rain_24h": {
-     "pr_auc": 0.0597,
-     "roc_auc": 0.8444,
-     "n_pos": 40128,
-     "pos_rate": 0.0154
+     "pr_auc": 0.1084,
+     "roc_auc": 0.8631,
+     "n_pos": 48533,
+     "pos_rate": 0.0187
     }
    },
    "per_plant_pr_auc": {
-    "arun_iii": 0.7412,
-    "chilime": 0.8253,
-    "devighat": 0.7854,
-    "kaligandaki_a": 0.6618,
-    "khimti_i": 0.6719,
-    "kulekhani_i": 0.4525,
-    "marsyangdi": 0.8193,
-    "middle_marsyangdi": 0.876,
-    "rasuwagadhi": 0.8238,
-    "solu_dudhkoshi": 0.5607,
-    "trishuli": 0.8066,
-    "upper_bhotekoshi": 0.6727,
-    "upper_marsyangdi_a": 0.9047,
-    "upper_tamakoshi": 0.6974,
-    "upper_trishuli_3a": 0.8027
+    "arun_iii": 0.5768,
+    "chilime": 0.6846,
+    "devighat": 0.6829,
+    "kaligandaki_a": 0.5709,
+    "khimti_i": 0.5203,
+    "kulekhani_i": 0.3872,
+    "marsyangdi": 0.7149,
+    "middle_marsyangdi": 0.812,
+    "rasuwagadhi": 0.7251,
+    "solu_dudhkoshi": 0.4007,
+    "trishuli": 0.7125,
+    "upper_bhotekoshi": 0.5349,
+    "upper_marsyangdi_a": 0.8484,
+    "upper_tamakoshi": 0.5458,
+    "upper_trishuli_3a": 0.7053
    },
    "per_year_pr_auc": {
-    "2006": 0.2996,
-    "2007": 0.6538,
-    "2008": 0.2845,
-    "2009": 0.5445,
-    "2010": 0.5545,
-    "2011": 0.6868,
-    "2012": 0.4189,
-    "2013": 0.7373,
-    "2014": 0.492,
-    "2015": 0.3899,
-    "2016": 0.6612,
-    "2017": 0.6568,
-    "2018": 0.5019,
-    "2019": 0.628,
-    "2020": 0.9164,
-    "2021": 0.8613,
-    "2022": 0.568,
-    "2023": 0.4757,
-    "2024": 0.8061,
-    "2025": 0.1993,
-    "2026": 0.7385
+    "2006": 0.1365,
+    "2007": 0.5142,
+    "2008": 0.1751,
+    "2009": 0.3907,
+    "2010": 0.3121,
+    "2011": 0.5603,
+    "2012": 0.279,
+    "2013": 0.5989,
+    "2014": 0.3249,
+    "2015": 0.2448,
+    "2016": 0.5842,
+    "2017": 0.5129,
+    "2018": 0.3654,
+    "2019": 0.4672,
+    "2020": 0.8856,
+    "2021": 0.785,
+    "2022": 0.4442,
+    "2023": 0.2926,
+    "2024": 0.7504,
+    "2025": 0.0774,
+    "2026": 0.6778
    },
    "calibrated_share_by_level": {
-    "LOW": 0.9676,
-    "CRITICAL": 0.0192,
-    "MODERATE": 0.0087,
-    "HIGH": 0.0045
+    "LOW": 0.9584,
+    "MODERATE": 0.0209,
+    "HIGH": 0.0148,
+    "CRITICAL": 0.0059
    },
-   "brier_calibrated_platt_cv": 0.02044
+   "brier_calibrated_platt_cv": 0.02576,
+   "convention": "rung D: discharge lagged 1 day, per-fold p95 and label thresholds, year-boundary rows masked",
+   "untouched_17_years": {
+    "years_excluded": [
+     2016,
+     2021,
+     2023,
+     2024
+    ],
+    "rows": 2212560,
+    "oof": {
+     "pr_auc": 0.5261,
+     "roc_auc": 0.9429,
+     "n_pos": 81953,
+     "pos_rate": 0.037
+    },
+    "brier_calibrated_platt_cv": 0.02409,
+    "brier_climatology": 0.03567
+   },
+   "tuning_note": "tuning grid scores are from the pre-leakfix convention (tuning used test years 2016/2021/2023/2024)"
   },
   "landslide_72h": {
    "tuning": [
@@ -286,12 +305,9 @@
   }
  },
  "ablations": {
-  "flood_full": 0.7011,
-  "flood_without_regional_rain": 0.6998,
   "landslide_full": 0.7826,
   "landslide_with_terrain": 0.7853,
   "landslide_without_id_ratio": 0.715,
-  "flood_nowcast_leave_plant_out_pr_auc_all_years": 0.6578,
   "landslide_72h_leave_plant_out_pr_auc_all_years": 0.8353
  },
  "backtest": [
@@ -301,8 +317,8 @@
    "what": "Sept 2024 floods: headbox + powerhouse damaged",
    "kind": "rain",
    "flood_nowcast": {
-    "peak_score": 0.101,
-    "peak_percentile_of_plant_history": 88.81,
+    "peak_score": 0.274,
+    "peak_percentile_of_plant_history": 96.24,
     "first_HIGH_at": null,
     "lead_hours_before_event_day": null
    },
@@ -319,8 +335,8 @@
    "what": "Sept 2024 floods, Bagmati/Koshi (regional)",
    "kind": "rain",
    "flood_nowcast": {
-    "peak_score": 0.108,
-    "peak_percentile_of_plant_history": 89.48,
+    "peak_score": 0.233,
+    "peak_percentile_of_plant_history": 95.18,
     "first_HIGH_at": null,
     "lead_hours_before_event_day": null
    },
@@ -337,8 +353,8 @@
    "what": "Sept 2024 floods, Makwanpur (regional)",
    "kind": "rain",
    "flood_nowcast": {
-    "peak_score": 0.956,
-    "peak_percentile_of_plant_history": 99.89,
+    "peak_score": 0.68,
+    "peak_percentile_of_plant_history": 98.09,
     "first_HIGH_at": "2024-09-27 00:00:00",
     "lead_hours_before_event_day": 0.0
    },
@@ -355,8 +371,8 @@
    "what": "Jun 2023 Sankhuwasabha floods (Hewa/Piluwa hydros hit, nearby)",
    "kind": "rain",
    "flood_nowcast": {
-    "peak_score": 0.442,
-    "peak_percentile_of_plant_history": 97.63,
+    "peak_score": 0.456,
+    "peak_percentile_of_plant_history": 97.74,
     "first_HIGH_at": null,
     "lead_hours_before_event_day": null
    },
@@ -373,8 +389,8 @@
    "what": "Jure landslide, Sunkoshi (downstream, nearby)",
    "kind": "rain",
    "flood_nowcast": {
-    "peak_score": 0.17,
-    "peak_percentile_of_plant_history": 93.68,
+    "peak_score": 0.199,
+    "peak_percentile_of_plant_history": 93.14,
     "first_HIGH_at": null,
     "lead_hours_before_event_day": null
    },
@@ -391,8 +407,8 @@
    "what": "Bhotekoshi GLOF hit the plant",
    "kind": "glof",
    "flood_nowcast": {
-    "peak_score": 0.22,
-    "peak_percentile_of_plant_history": 95.68,
+    "peak_score": 0.268,
+    "peak_percentile_of_plant_history": 95.92,
     "first_HIGH_at": null,
     "lead_hours_before_event_day": null
    },
@@ -409,8 +425,8 @@
    "what": "Lhende GLOF swept away dam (supraglacial lake, Tibet)",
    "kind": "glof",
    "flood_nowcast": {
-    "peak_score": 0.069,
-    "peak_percentile_of_plant_history": 87.06,
+    "peak_score": 0.121,
+    "peak_percentile_of_plant_history": 89.94,
     "first_HIGH_at": null,
     "lead_hours_before_event_day": null
    },
@@ -421,5 +437,10 @@
     "lead_hours_before_event_day": null
    }
   }
- ]
+ ],
+ "ablations_flood_pre_leakfix_not_rerun": {
+  "flood_full": 0.7011,
+  "flood_without_regional_rain": 0.6998,
+  "flood_nowcast_leave_plant_out_pr_auc_all_years": 0.6578
+ }
 }

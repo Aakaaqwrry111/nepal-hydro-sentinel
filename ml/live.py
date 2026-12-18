@@ -10,7 +10,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from fetch_data import fetch_live
+from fetch_data import DISCHARGE_LAG_DAYS, fetch_live
 from inference import ART, FEATS, Engine, apply_shocks
 from train_model import build_features
 
@@ -25,15 +25,26 @@ def _iso(t: pd.Timestamp) -> str:
     return pd.Timestamp(t).tz_localize("UTC").isoformat()
 
 
+def prepare_live_frame(df: pd.DataFrame) -> pd.DataFrame:
+    """Fill step between fetch_live and build_features (shared with the parity test).
+    Discharge is forward-filled only: a backward fill would copy a later day's GloFAS value into earlier hours,
+    which is the same-day lookahead the one-day lag removes."""
+    if df.attrs.get("discharge_lag_days") != DISCHARGE_LAG_DAYS:
+        raise RuntimeError(f"live frame has discharge_lag_days={df.attrs.get('discharge_lag_days')}, "
+                           f"model expects {DISCHARGE_LAG_DAYS}")
+    df = df.copy()
+    df["discharge_m3s"] = df["discharge_m3s"].ffill()
+    df["soil_moisture_0_7cm"] = df["soil_moisture_0_7cm"].ffill().bfill()
+    df["soil_moisture_7_28cm"] = df["soil_moisture_7_28cm"].ffill().bfill()
+    return df
+
+
 def live_snapshot(plant: dict, p95: float, hours: int = 72) -> dict:
     """Latest complete hour for one plant. Raises on network/data failure (caller decides the fallback)."""
     df = fetch_live(plant)
     if df.empty:
         raise RuntimeError(f"{plant['id']}: no live rows returned")
-    df = df.copy()
-    df["discharge_m3s"] = df["discharge_m3s"].ffill().bfill()
-    df["soil_moisture_0_7cm"] = df["soil_moisture_0_7cm"].ffill().bfill()
-    df["soil_moisture_7_28cm"] = df["soil_moisture_7_28cm"].ffill().bfill()
+    df = prepare_live_frame(df)
     if df["discharge_m3s"].isna().all():
         raise RuntimeError(f"{plant['id']}: GloFAS returned no discharge")
     feats = build_features(df, p95).set_index("time")

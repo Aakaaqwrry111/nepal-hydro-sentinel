@@ -36,8 +36,9 @@ def rebuild_backtest(O):
         w = g[(g.time >= d - pd.Timedelta(days=3)) & (g.time < d + pd.Timedelta(days=1))]
         row = dict(ev)
         for n in ("flood_nowcast", "landslide_72h"):
+            gs = g[g[f"{n}_cal"].notna()]  # rung-D flood OOF leaves boundary/first-day rows unscored (NaN)
             pk = float(w[f"{n}_cal"].max()); fh = w[w[f"{n}_cal"] >= 0.5]["time"].min()
-            row[n] = {"peak_score": round(pk, 3), "peak_percentile_of_plant_history": round(float((g[f"{n}_cal"] < pk).mean() * 100), 2),
+            row[n] = {"peak_score": round(pk, 3), "peak_percentile_of_plant_history": round(float((gs[f"{n}_cal"] < pk).mean() * 100), 2),
                       "first_HIGH_at": None if pd.isna(fh) else str(fh),
                       "lead_hours_before_event_day": None if pd.isna(fh) else round((d - fh).total_seconds() / 3600, 1)}
         bt.append(row)

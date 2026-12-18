@@ -5,8 +5,8 @@
   "what": "Sept 2024 floods: headbox + powerhouse damaged",
   "kind": "rain",
   "flood_nowcast": {
-   "peak_score": 0.101,
-   "peak_percentile_of_plant_history": 88.81,
+   "peak_score": 0.274,
+   "peak_percentile_of_plant_history": 96.24,
    "first_HIGH_at": null,
    "lead_hours_before_event_day": null
   },
@@ -23,8 +23,8 @@
   "what": "Sept 2024 floods, Bagmati/Koshi (regional)",
   "kind": "rain",
   "flood_nowcast": {
-   "peak_score": 0.108,
-   "peak_percentile_of_plant_history": 89.48,
+   "peak_score": 0.233,
+   "peak_percentile_of_plant_history": 95.18,
    "first_HIGH_at": null,
    "lead_hours_before_event_day": null
   },
@@ -41,8 +41,8 @@
   "what": "Sept 2024 floods, Makwanpur (regional)",
   "kind": "rain",
   "flood_nowcast": {
-   "peak_score": 0.956,
-   "peak_percentile_of_plant_history": 99.89,
+   "peak_score": 0.68,
+   "peak_percentile_of_plant_history": 98.09,
    "first_HIGH_at": "2024-09-27 00:00:00",
    "lead_hours_before_event_day": 0.0
   },
@@ -59,8 +59,8 @@
   "what": "Jun 2023 Sankhuwasabha floods (Hewa/Piluwa hydros hit, nearby)",
   "kind": "rain",
   "flood_nowcast": {
-   "peak_score": 0.442,
-   "peak_percentile_of_plant_history": 97.63,
+   "peak_score": 0.456,
+   "peak_percentile_of_plant_history": 97.74,
    "first_HIGH_at": null,
    "lead_hours_before_event_day": null
   },
@@ -77,8 +77,8 @@
   "what": "Jure landslide, Sunkoshi (downstream, nearby)",
   "kind": "rain",
   "flood_nowcast": {
-   "peak_score": 0.17,
-   "peak_percentile_of_plant_history": 93.68,
+   "peak_score": 0.199,
+   "peak_percentile_of_plant_history": 93.14,
    "first_HIGH_at": null,
    "lead_hours_before_event_day": null
   },
@@ -95,8 +95,8 @@
   "what": "Bhotekoshi GLOF hit the plant",
   "kind": "glof",
   "flood_nowcast": {
-   "peak_score": 0.22,
-   "peak_percentile_of_plant_history": 95.68,
+   "peak_score": 0.268,
+   "peak_percentile_of_plant_history": 95.92,
    "first_HIGH_at": null,
    "lead_hours_before_event_day": null
   },
@@ -113,8 +113,8 @@
   "what": "Lhende GLOF swept away dam (supraglacial lake, Tibet)",
   "kind": "glof",
   "flood_nowcast": {
-   "peak_score": 0.069,
-   "peak_percentile_of_plant_history": 87.06,
+   "peak_score": 0.121,
+   "peak_percentile_of_plant_history": 89.94,
    "first_HIGH_at": null,
    "lead_hours_before_event_day": null
   },

@@ -67,12 +67,45 @@ def _discharge(p, extra, **kw):
     return pd.DataFrame({"day": pd.to_datetime(f["daily"]["time"]), "discharge_m3s": f["daily"]["river_discharge"]})
 
 
+# Leak-safe convention (ml/eval rung D): GloFAS gives one value per UTC day. Day D's value is used only from
+# D+1 00:00 UTC, so no feature at hour t on day D can see day D's own (partly future) value. Training, the offline
+# fallback, the timeline export and the live backend all go through these two helpers.
+DISCHARGE_LAG_DAYS = 1
+
+
+def lag_discharge(q: pd.DataFrame, days: int = DISCHARGE_LAG_DAYS) -> pd.DataFrame:
+    """Daily table (day, discharge_m3s) -> the same values, each moved `days` later."""
+    q = q.copy()
+    q["day"] = q["day"] + pd.Timedelta(days=days)
+    return q
+
+
+def lag_hourly_discharge(df: pd.DataFrame, days: int = DISCHARGE_LAG_DAYS) -> pd.DataFrame:
+    """Hourly frame whose discharge is the daily value copied over its UTC day (as _assemble builds it) -> copy
+    where hour t of day D carries day D-days' value. Per plant; the first `days` days become NaN."""
+    out = df.copy()
+    day = out["time"].dt.floor("D")
+    for pid, idx in out.groupby("plant_id", sort=False).groups.items():
+        d = day.loc[idx]
+        q = pd.DataFrame({"day": d.values, "discharge_m3s": out.loc[idx, "discharge_m3s"].values})
+        assert (q.groupby("day")["discharge_m3s"].nunique() <= 1).all(), f"{pid}: discharge not constant within a day"
+        ql = lag_discharge(q.groupby("day", as_index=False).first(), days).set_index("day")["discharge_m3s"]
+        out.loc[idx, "discharge_m3s"] = d.map(ql).values
+    return out
+
+
+def _attach_discharge(w, q):
+    """Hourly frame + daily table -> discharge column (daily value copied over its UTC day)."""
+    w = w.copy()
+    w["day"] = w["time"].dt.floor("D")
+    return w.merge(q, on="day", how="left").drop(columns="day")
+
+
 def _assemble(pid, w, reg_sum, n_reg, q):
     w = w.copy()
     w["precip_reg_mm"] = ((w.set_index("time")["precip_mm"].fillna(0) + reg_sum.reindex(w["time"]).fillna(0).values)
                           / (n_reg + 1)).values
-    w["day"] = w["time"].dt.floor("D")
-    w = w.merge(q, on="day", how="left").drop(columns="day")  # daily -> hourly (same value all day)
+    w = _attach_discharge(w, q)  # daily -> hourly (same value all day)
     w.insert(0, "plant_id", pid)
     cols = ["plant_id", "time", "precip_mm", "precip_reg_mm", "soil_moisture_0_7cm", "soil_moisture_7_28cm",
             "temp_2m_c", "discharge_m3s"]
@@ -109,8 +142,16 @@ def fetch_live(p, past_days=14):
     w = _main_frame(j["hourly"])
     reg, n = _regional(FORECAST, p, extra, **kw)
     q = _discharge(p, dict(past_days=past_days + 7, forecast_days=2), **kw)
-    df = _assemble(p["id"], w, reg, n, q)
-    return df[df.time <= pd.Timestamp.now("UTC").tz_localize(None)]
+    return assemble_live(p["id"], w, reg, n, q, pd.Timestamp.now("UTC").tz_localize(None))
+
+
+def assemble_live(pid, w, reg_sum, n_reg, q_daily, now):
+    """Network-free half of fetch_live (the parity test feeds it stored data). q_daily is UNLAGGED GloFAS
+    (day, discharge_m3s); the one-day shift happens here, so hour t of day D carries day D-1's value."""
+    df = _assemble(pid, w, reg_sum, n_reg, lag_discharge(q_daily))
+    df = df[df.time <= now].reset_index(drop=True)
+    df.attrs["discharge_lag_days"] = DISCHARGE_LAG_DAYS
+    return df
 
 
 def main():

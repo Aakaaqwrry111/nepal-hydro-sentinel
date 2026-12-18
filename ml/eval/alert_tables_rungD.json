@@ -1,0 +1,186 @@
+{
+ "flood_nowcast": {
+  "rows": 2736000,
+  "positives": 115039,
+  "levels": [
+   {
+    "level": "CRITICAL",
+    "rule": "at/above",
+    "alerts": 16120,
+    "tp": 13743,
+    "precision": 0.8525,
+    "recall": 0.1195
+   },
+   {
+    "level": "CRITICAL",
+    "rule": "band",
+    "alerts": 16120,
+    "tp": 13743,
+    "precision": 0.8525,
+    "recall": 0.1195
+   },
+   {
+    "level": "HIGH",
+    "rule": "at/above",
+    "alerts": 56672,
+    "tp": 42015,
+    "precision": 0.7414,
+    "recall": 0.3652
+   },
+   {
+    "level": "HIGH",
+    "rule": "band",
+    "alerts": 40552,
+    "tp": 28272,
+    "precision": 0.6972,
+    "recall": 0.2458
+   },
+   {
+    "level": "MODERATE",
+    "rule": "at/above",
+    "alerts": 113930,
+    "tp": 62863,
+    "precision": 0.5518,
+    "recall": 0.5464
+   },
+   {
+    "level": "MODERATE",
+    "rule": "band",
+    "alerts": 57258,
+    "tp": 20848,
+    "precision": 0.3641,
+    "recall": 0.1812
+   }
+  ],
+  "reliability": [
+   {
+    "bin": "[0.00, 0.05)",
+    "n": 2245709,
+    "mean_pred": 0.0043,
+    "observed": 0.0051
+   },
+   {
+    "bin": "[0.05, 0.10)",
+    "n": 158637,
+    "mean_pred": 0.0727,
+    "observed": 0.0746
+   },
+   {
+    "bin": "[0.10, 0.25)",
+    "n": 217724,
+    "mean_pred": 0.1585,
+    "observed": 0.1325
+   },
+   {
+    "bin": "[0.25, 0.50)",
+    "n": 57258,
+    "mean_pred": 0.3524,
+    "observed": 0.3641
+   },
+   {
+    "bin": "[0.50, 0.75)",
+    "n": 40552,
+    "mean_pred": 0.6264,
+    "observed": 0.6972
+   },
+   {
+    "bin": "[0.75, 1.00)",
+    "n": 16120,
+    "mean_pred": 0.8172,
+    "observed": 0.8525
+   }
+  ]
+ },
+ "landslide_72h": {
+  "rows": 2728800,
+  "positives": 108766,
+  "levels": [
+   {
+    "level": "CRITICAL",
+    "rule": "at/above",
+    "alerts": 59288,
+    "tp": 58681,
+    "precision": 0.9898,
+    "recall": 0.5395
+   },
+   {
+    "level": "CRITICAL",
+    "rule": "band",
+    "alerts": 59288,
+    "tp": 58681,
+    "precision": 0.9898,
+    "recall": 0.5395
+   },
+   {
+    "level": "HIGH",
+    "rule": "at/above",
+    "alerts": 70048,
+    "tp": 65621,
+    "precision": 0.9368,
+    "recall": 0.6033
+   },
+   {
+    "level": "HIGH",
+    "rule": "band",
+    "alerts": 10760,
+    "tp": 6940,
+    "precision": 0.645,
+    "recall": 0.0638
+   },
+   {
+    "level": "MODERATE",
+    "rule": "at/above",
+    "alerts": 105157,
+    "tp": 78355,
+    "precision": 0.7451,
+    "recall": 0.7204
+   },
+   {
+    "level": "MODERATE",
+    "rule": "band",
+    "alerts": 35109,
+    "tp": 12734,
+    "precision": 0.3627,
+    "recall": 0.1171
+   }
+  ],
+  "reliability": [
+   {
+    "bin": "[0.00, 0.05)",
+    "n": 2419076,
+    "mean_pred": 0.0039,
+    "observed": 0.0042
+   },
+   {
+    "bin": "[0.05, 0.10)",
+    "n": 110092,
+    "mean_pred": 0.0711,
+    "observed": 0.0643
+   },
+   {
+    "bin": "[0.10, 0.25)",
+    "n": 94475,
+    "mean_pred": 0.1564,
+    "observed": 0.1397
+   },
+   {
+    "bin": "[0.25, 0.50)",
+    "n": 35109,
+    "mean_pred": 0.3464,
+    "observed": 0.3627
+   },
+   {
+    "bin": "[0.50, 0.75)",
+    "n": 10760,
+    "mean_pred": 0.6068,
+    "observed": 0.645
+   },
+   {
+    "bin": "[0.75, 1.00)",
+    "n": 59288,
+    "mean_pred": 0.9774,
+    "observed": 0.9898
+   }
+  ]
+ }
+}

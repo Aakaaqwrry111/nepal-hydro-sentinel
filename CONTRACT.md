@@ -104,8 +104,8 @@ The replay is in-sample (the final model saw 2024). For honesty, quote the out-o
 ## Honest limits (say these first in the pitch)
 
 - Proxy labels, not recorded damage. Landslide label = Dahal & Hasegawa (2008) Nepal threshold, a defensible physical anchor.
-- Flood onset PR-AUC is only 0.11, though that's 2x the persistence baseline. Landslide modestly beats the threshold rule it's built on.
-- Backtest: caught Kulekhani on Sept 27 2024 (score 0.98, same day). Missed Upper Tamakoshi the same day; ERA5's 25 km rain smooths cloudbursts. GLOFs (2016, 2025) are missed by design; they aren't rain-driven, which is the pitch for the GLOF simulator.
+- Flood onset PR-AUC is 0.143 vs 0.077 for the persistence baseline (leak-safe rung D; see MODEL_CARD.md). Landslide modestly beats the threshold rule it's built on.
+- Backtest: caught Kulekhani on Sept 27 2024 (flood 0.68 HIGH, landslide 0.999, same day, no lead). Missed Upper Tamakoshi the same day (flood 0.27); ERA5's 25 km rain smooths cloudbursts. GLOFs (2016, 2025) are missed by design; they aren't rain-driven, which is the pitch for the GLOF simulator.
 - Discharge is daily GloFAS; the "1-6h" horizon is really next-day resolution.
 
 ## Open items

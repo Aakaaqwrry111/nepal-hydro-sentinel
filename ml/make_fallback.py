@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
+from fetch_data import lag_hourly_discharge
 from inference import ART, ROOT, Engine
 from train_model import build_features
 
@@ -20,7 +21,7 @@ def main():
     ap.add_argument("--as-of", default="2024-09-27T12:00")
     a = ap.parse_args()
     eng = Engine()
-    df = pd.read_parquet(ROOT / "data/historical_weather.parquet")
+    df = lag_hourly_discharge(pd.read_parquet(ROOT / "data/historical_weather.parquet"))  # serve-time view: yesterday's GloFAS
     plants = {p["id"]: p for p in json.loads((ROOT / "data/plants_nepal.json").read_text())["plants"]}
     feats = {pid: build_features(g, eng.p95[pid]).set_index("time") for pid, g in df.groupby("plant_id")}
 

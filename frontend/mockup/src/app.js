@@ -49,7 +49,9 @@ function seg(ax,x){ const n=ax.length; if(x<=ax[0]) return [0,0,0]; if(x>=ax[n-1
 function layerVal(arr,si,rs,ps){ const g=(r,p)=>arr[(si*R+r)*S+p]; const a=g(rs[0],ps[0])*(1-ps[2])+g(rs[0],ps[1])*ps[2]; const b=g(rs[1],ps[0])*(1-ps[2])+g(rs[1],ps[1])*ps[2]; return a*(1-rs[2])+b*rs[2]; }
 function score(pid,hz,s=sh(pid)){
   if(state.mode==="timeline") return tlScore(pid,hz);
-  const arr=D.grid[pid][hz].s, rs=seg(AX.rain,s.rain), ps=seg(AX.spike,s.spike);
+  const node = D.grid?.[pid]?.[hz];
+  if(!node || !node.s) return 0.1;
+  const arr=node.s, rs=seg(AX.rain,s.rain), ps=seg(AX.spike,s.spike);
   if(s.soil==null) return layerVal(arr,0,rs,ps);
   const ss=seg(AX.soil.slice(1),Math.min(Math.max(s.soil,.2),.5));
   return layerVal(arr,ss[0]+1,rs,ps)*(1-ss[2])+layerVal(arr,ss[1]+1,rs,ps)*ss[2];
@@ -67,10 +69,13 @@ function applyShocks(f,s){
 }
 const dval=(k,v,u)=>k==="doy_sin"?new Date(D.replay_as_of).toLocaleString("en-GB",{month:"long",timeZone:"UTC"}):(fmt(v)+" "+u).trim();
 function drivers(pid,hz,s=sh(pid)){
+  const node = D.grid?.[pid]?.[hz];
+  if(!node || !node.d) return [];
   const si = s.soil==null?0:1+near(AX.soil.slice(1),s.soil);
   const idx=(si*R+near(AX.rain,s.rain))*S+near(AX.spike,s.spike);
-  const f=applyShocks(D.baseFeatures[pid],s);
-  return D.grid[pid][hz].d[idx].map(([ki,v])=>{ const k=D.featKeys[ki]; return {key:k,label:D.featMeta[k].label,unit:D.featMeta[k].unit,value:f[k],shap:v,vtxt:dval(k,f[k],D.featMeta[k].unit)}; });
+  const f=applyShocks(D.baseFeatures[pid]||{},s);
+  const row = node.d[idx] || node.d[0] || [];
+  return row.map(([ki,v])=>{ const k=D.featKeys[ki]; return {key:k,label:D.featMeta[k]?.label||k,unit:D.featMeta[k]?.unit||"",value:f[k],shap:v,vtxt:dval(k,f[k],D.featMeta[k]?.unit||"")}; });
 }
 const npt = iso => new Date(iso).toLocaleString("en-GB",{timeZone:"Asia/Kathmandu",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 $("#replayTxt").textContent = "Replay \u00b7 "+npt(D.replay_as_of)+" NPT";
@@ -292,7 +297,7 @@ function modal(node){
   const root=$("#modalRoot"), close=()=>root.replaceChildren();
   root.replaceChildren();
   const scrim=h("div",{class:"scrim",onclick:e=>{ if(e.target===scrim) close(); },role:"dialog","aria-modal":"true"},h("div",{class:"modal"},node,h("div",{style:"margin-top:16px;text-align:right"},h("button",{class:"btn",type:"button",id:"mClose",onclick:close},"Close"))));
-  root.append(scrim); $("#mClose").focus();
+  root.append(scrim); $("#mClose").focus({preventScroll:true});
 }
 function openBriefing(id){
   const p=PL[id], s=sh(id), acts=actionsFor(id,s), ov=lvl(overall(id,s));
@@ -320,7 +325,7 @@ function openAbout(){
       h("tbody",{},
         h("tr",{},h("td",{text:"Flood nowcast"}),h("td",{text:v(f.pr_auc)}),h("td",{text:`${v(f.baselines.persistence_discharge_ratio.pr_auc)} (discharge persistence)`}),h("td",{text:`${v(f.onset.model.pr_auc)} vs ${v(f.onset.persistence.pr_auc)}`})),
         h("tr",{},h("td",{text:"Landslide 72 h"}),h("td",{text:v(l.pr_auc)}),h("td",{text:`${v(l.baselines.current_id_ratio.pr_auc)} (Nepal rain threshold)`}),h("td",{text:`${v(l.onset.model.pr_auc)} vs ${v(l.onset.current_id_ratio.pr_auc)}`})))),
-    h("p",{class:"small",text:"Flood early-warning skill is about 2\u00d7 the persistence rule, but the absolute score is low (0.11). The landslide model only modestly beats the Dahal & Hasegawa (2008) rainfall threshold it is built on."}),
+    h("p",{class:"small",text:"Flood numbers are leak-safe: river discharge is lagged one day, as at serve time. Early-warning skill beats the persistence rule, but the absolute score is low. The landslide model only modestly beats the Dahal & Hasegawa (2008) rainfall threshold it is built on."}),
     h("h5",{text:"Backtest on real events (out-of-sample peaks)"}),
     h("table",{},h("thead",{},h("tr",{},["Date","Plant / event","Flood","Landslide","Verdict"].map(t=>h("th",{text:t})))),
       h("tbody",{},D.backtest.map(b=>{ const vd=verdict(b);
